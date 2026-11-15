@@ -1,35 +1,45 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" x:Class="SendBusinessReports" mc:Ignorable="sap sap2010" sap2010:Annotation.AnnotationText="Reusable distribution workflow. Required inputs: in_Config, in_ReportPeriod, in_Frequency. Uses the project .NET assembly format supplied by the user.">
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="SendBusinessReports">
   <x:Members>
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
-    <x:Property Name="in_ReportPeriod" Type="InArgument(x:String)"/>
-    <x:Property Name="in_Frequency" Type="InArgument(x:String)"/>
+    <x:Property sap2010:Annotation.AnnotationText="Daily: yyyy-MM-dd. Monthly: yyyy-MM or yyyy-MM-dd." Name="in_ReportPeriod" Type="InArgument(x:String)"/>
+    <x:Property sap2010:Annotation.AnnotationText="Enter Monthly or Daily." Name="in_Frequency" Type="InArgument(x:String)"/>
   </x:Members>
   <VisualBasic.Settings>
     <x:Null/>
   </VisualBasic.Settings>
+  <sap2010:Annotation.AnnotationText>Reusable distribution workflow. Required inputs: in_Config, in_ReportPeriod, in_Frequency. Uses the project .NET assembly format supplied by the user.</sap2010:Annotation.AnnotationText>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
-    <scg:List x:TypeArguments="x:String">
-      <x:String>System</x:String>
-      <x:String>System.IO</x:String>
-      <x:String>System.Data</x:String>
-      <x:String>System.Collections.Generic</x:String>
-      <x:String>System.Globalization</x:String>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
       <x:String>Microsoft.VisualBasic</x:String>
-      <x:String>UiPath.Core</x:String>
-      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System</x:String>
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Expressions</x:String>
       <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Reflection</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="64">
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
       <AssemblyReference>System</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.Core</AssemblyReference>
       <AssemblyReference>System.Data</AssemblyReference>
       <AssemblyReference>System.Data.Common</AssemblyReference>
@@ -37,22 +47,26 @@
       <AssemblyReference>System.Linq</AssemblyReference>
       <AssemblyReference>System.Net.Mail</AssemblyReference>
       <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.Private.CoreLib</AssemblyReference>
       <AssemblyReference>System.Runtime</AssemblyReference>
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
       <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
-      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
-      <AssemblyReference>PresentationCore</AssemblyReference>
-      <AssemblyReference>PresentationFramework</AssemblyReference>
-      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Flowchart DisplayName="MAIL - Send Business Reports" sap2010:WorkflowViewState.IdRef="FlowchartMail_1" sap:VirtualizedContainerService.HintSize="930,620">
+  <Flowchart DisplayName="MAIL - Send Business Reports" sap:VirtualizedContainerService.HintSize="1547,592.04" sap2010:WorkflowViewState.IdRef="FlowchartMail_1">
     <Flowchart.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtMailPlan"/>
       <Variable x:TypeArguments="s:Exception" Name="processException"/>
@@ -62,365 +76,62 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <av:Point x:Key="ShapeLocation">425,25</av:Point>
         <av:Size x:Key="ShapeSize">50,50</av:Size>
-        <av:PointCollection x:Key="ConnectorLocation">450,75 450,125</av:PointCollection>
+        <av:PointCollection x:Key="ConnectorLocation">450,75 450,105 440,105 440,125</av:PointCollection>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <Flowchart.StartNode>
-      <x:Reference>Reset</x:Reference>
+      <x:Reference>__ReferenceID4</x:Reference>
     </Flowchart.StartNode>
-    <Flowchart.Nodes>
-      <FlowStep x:Name="Reset" Next="{x:Reference Dispatch}">
+    <FlowStep x:Name="__ReferenceID4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <av:Point x:Key="ShapeLocation">385,125</av:Point>
+          <av:Size x:Key="ShapeSize">110,70</av:Size>
+          <av:PointCollection x:Key="ConnectorLocation">440,195 440,245</av:PointCollection>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence DisplayName="MAIL - Reset State" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_1">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <av:Point x:Key="ShapeLocation">385,125</av:Point>
-            <av:Size x:Key="ShapeSize">130,65</av:Size>
-            <av:PointCollection x:Key="ConnectorLocation">450,190 450,245</av:PointCollection>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <FlowStep.Action>
-          <Sequence DisplayName="MAIL - Reset State">
-            <Assign DisplayName="MAIL - Clear Previous Error">
-              <Assign.To>
-                <OutArgument x:TypeArguments="s:Exception">[processException]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="s:Exception">[Nothing]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <Assign DisplayName="MAIL - Clear Previous Plan">
-              <Assign.To>
-                <OutArgument x:TypeArguments="sd:DataTable">[dtMailPlan]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
-              </Assign.Value>
-            </Assign>
-          </Sequence>
-        </FlowStep.Action>
-      </FlowStep>
-      <FlowStep x:Name="Dispatch" Next="{x:Reference Completed}">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <av:Point x:Key="ShapeLocation">385,245</av:Point>
-            <av:Size x:Key="ShapeSize">130,65</av:Size>
-            <av:PointCollection x:Key="ConnectorLocation">450,310 450,375</av:PointCollection>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-        <FlowStep.Action>
-          <TryCatch DisplayName="MAIL - Handle Report Distribution">
+        <Assign DisplayName="MAIL - Clear Previous Error" sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_1">
+          <Assign.To>
+            <OutArgument x:TypeArguments="s:Exception">[processException]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="s:Exception">[Nothing]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="MAIL - Clear Previous Plan" sap:VirtualizedContainerService.HintSize="434,106" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="sd:DataTable">[dtMailPlan]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </Sequence>
+      <FlowStep.Next>
+        <FlowStep x:Name="__ReferenceID0">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <av:Point x:Key="ShapeLocation">385,245</av:Point>
+              <av:Size x:Key="ShapeSize">110,70</av:Size>
+              <av:PointCollection x:Key="ConnectorLocation">440,315 440,345 450,345 450,375</av:PointCollection>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <TryCatch DisplayName="MAIL - Handle Report Distribution" sap:VirtualizedContainerService.HintSize="662,2684" sap2010:WorkflowViewState.IdRef="TryCatch_2">
             <TryCatch.Try>
-              <Sequence DisplayName="MAIL - Distribution Steps">
-                <ui:LogMessage DisplayName="MAIL - Log Start" Level="Info" Message="[&quot;[BusinessMail] Started | Frequency=&quot; &amp; in_Frequency &amp; &quot; | Period=&quot; &amp; in_ReportPeriod]"/>
-                <ui:InvokeCode DisplayName="Private: MAIL - Prepare Business Emails" Language="VBNet" ContinueOnError="False" sap2010:Annotation.AnnotationText="Prepares every group email before any Outlook submission. Config is Dictionary(Of String, Object).">
-                  <ui:InvokeCode.Code><![CDATA[' Paste this entire file into ONE Invoke Code activity.
-' DisplayName: MAIL - Prepare Business Emails
-' Language: VBNet | ContinueOnError: False
-'
-' Invoke Code > Edit Arguments:
-' in_Config       | In  | System.Collections.Generic.Dictionary(Of String, Object)
-' in_ReportPeriod | In  | System.String (Monthly: yyyy-MM or yyyy-MM-dd; Daily: yyyy-MM-dd)
-' in_Frequency    | In  | System.String (Monthly or Daily)
-' out_MailPlan    | Out | System.Data.DataTable (map to dtMailPlan)
-'
-' Required Config keys:
-' OutputRootFolder, CrmGroupFilePath, FileNamePrefix, EmailSubject, EmailBodyHtml,
-' Email_SuccessMessage, Email_PrimaryColor, Email_AccentColor,
-' Email_DateFormat, Email_TimeFormat.
-' Optional Config keys: CrmGroupSheetName (blank = first worksheet),
-' OutlookAccount (used by Send Outlook Mail Message outside this code).
-'
-' Put the complete success HTML template in EmailBodyHtml.
-' Email_SuccessMessage is trusted HTML; inserted group/file/period values are encoded.
-' {{REPORT_NAME}} is the current attachment filename without its extension.
-' {{RUN_DATE}} / {{RUN_TIME}} use the robot computer's local run timestamp.
-' Monthly folder: <root>/<yyyy>/<MMM>; Daily folder: <root>/<yyyy>/<MMM>/<dd>.
-' Native Outlook submission, state reservation, logs and Try Catch remain in the XAML.
-' This code prepares and validates the complete plan BEFORE any email is submitted.
-
-out_MailPlan = Nothing
-Dim inv As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture
-Dim cmp As System.StringComparer = System.StringComparer.OrdinalIgnoreCase
-Dim comparison As System.StringComparison = System.StringComparison.OrdinalIgnoreCase
-
-If in_Config Is Nothing Then Throw New System.IO.InvalidDataException("Config is Nothing.")
-Dim configText As System.Func(Of String, String) =
-    Function(key As String) As String
-        Dim configValue As Object = Nothing
-        If Not in_Config.TryGetValue(key, configValue) OrElse
-           configValue Is Nothing OrElse configValue Is System.DBNull.Value Then
-            Return String.Empty
-        End If
-        Return System.Convert.ToString(configValue, inv)
-    End Function
-
-For Each key As String In New String() {
-    "OutputRootFolder", "CrmGroupFilePath", "FileNamePrefix", "EmailSubject", "EmailBodyHtml",
-    "Email_SuccessMessage", "Email_PrimaryColor", "Email_AccentColor",
-    "Email_DateFormat", "Email_TimeFormat"
-}
-    If String.IsNullOrWhiteSpace(configText(key)) Then
-        Throw New System.IO.InvalidDataException("Missing Config value: " & key)
-    End If
-Next
-
-Dim frequency As String = If(in_Frequency, String.Empty).Trim()
-If Not String.Equals(frequency, "Monthly", comparison) AndAlso Not String.Equals(frequency, "Daily", comparison) Then
-    Throw New System.IO.InvalidDataException("in_Frequency must be Monthly or Daily.")
-End If
-Dim isDaily As Boolean = String.Equals(frequency, "Daily", comparison)
-Dim periodText As String = If(in_ReportPeriod, String.Empty).Trim()
-Dim periodDate As System.DateTime
-Dim periodFormats As String() = If(isDaily, New String() {"yyyy-MM-dd"}, New String() {"yyyy-MM", "yyyy-MM-dd"})
-If Not System.DateTime.TryParseExact(periodText, periodFormats, inv,
-    System.Globalization.DateTimeStyles.None, periodDate) Then
-    Throw New System.IO.InvalidDataException(If(isDaily, "Daily in_ReportPeriod must be yyyy-MM-dd.", "Monthly in_ReportPeriod must be yyyy-MM or yyyy-MM-dd."))
-End If
-Dim periodLabel As String = periodDate.ToString(If(isDaily, "dd MMMM yyyy", "MMMM yyyy"), inv)
-Dim prefix As String = configText("FileNamePrefix").Trim()
-If prefix.IndexOfAny(("<>:""/\|?*").ToCharArray()) >= 0 Then
-    Throw New System.IO.InvalidDataException("FileNamePrefix contains an invalid filename character.")
-End If
-For Each ch As Char In prefix
-    If Char.IsControl(ch) Then Throw New System.IO.InvalidDataException("FileNamePrefix contains a control character.")
-Next
-For Each key As String In New String() {"OutputRootFolder", "CrmGroupFilePath"}
-    Dim pathValue As String = configText(key).Trim()
-    If Not System.IO.Path.IsPathRooted(pathValue) OrElse
-       (System.Environment.OSVersion.Platform = System.PlatformID.Win32NT AndAlso
-        System.IO.Path.GetPathRoot(pathValue).Length < 3) Then
-        Throw New System.IO.InvalidDataException(key & " must be an absolute local or UNC path.")
-    End If
-Next
-Dim crmPath As String = System.IO.Path.GetFullPath(configText("CrmGroupFilePath").Trim())
-Dim periodFolder As String = System.IO.Path.Combine(System.IO.Path.GetFullPath(configText("OutputRootFolder").Trim()),
-    periodDate.ToString("yyyy", inv), periodDate.ToString("MMM", inv))
-If isDaily Then periodFolder = System.IO.Path.Combine(periodFolder, periodDate.ToString("dd", inv))
-If Not System.IO.File.Exists(crmPath) Then Throw New System.IO.InvalidDataException("CRM Group workbook does not exist: " & crmPath)
-If Not System.IO.Directory.Exists(periodFolder) Then Throw New System.IO.InvalidDataException("Reporting period folder does not exist: " & periodFolder)
-
-Dim headerMap As System.Func(Of System.Array, System.Collections.Generic.Dictionary(Of String, Integer)) =
-    Function(values As System.Array) As System.Collections.Generic.Dictionary(Of String, Integer)
-        If values Is Nothing OrElse values.Rank <> 2 Then
-            Throw New System.IO.InvalidDataException("CRM must have headers in row 1 and data below them.")
-        End If
-        Dim headers As New System.Collections.Generic.Dictionary(Of String, Integer)(cmp)
-        For c As Integer = values.GetLowerBound(1) To values.GetUpperBound(1)
-            Dim label As String = System.Text.RegularExpressions.Regex.Replace(
-                System.Convert.ToString(values.GetValue(values.GetLowerBound(0), c), inv).Trim(), "\s+", " ")
-            If Not String.Equals(label, "Group Name", comparison) AndAlso
-               Not String.Equals(label, "Business Emails", comparison) Then Continue For
-            If headers.ContainsKey(label) Then Throw New System.IO.InvalidDataException("Duplicate CRM header: " & label)
-            headers.Add(label, c - values.GetLowerBound(1) + 1)
-        Next
-        For Each label As String In New String() {"Group Name", "Business Emails"}
-            If Not headers.ContainsKey(label) Then Throw New System.IO.InvalidDataException("Missing CRM header in row 1: " & label)
-        Next
-        Return headers
-    End Function
-
-Dim readCrm As System.Func(Of System.Array) =
-    Function() As System.Array
-        Dim held As New System.Collections.Generic.List(Of Object)()
-        Dim app As Object = Nothing
-        Dim book As Object = Nothing
-        Dim readFailed As Boolean = False
-        Dim cleanupFailure As System.Exception = Nothing
-        Dim xl As System.Func(Of Object, String, Microsoft.VisualBasic.CallType, Object(), Object) =
-            Function(target As Object, member As String, kind As Microsoft.VisualBasic.CallType, args As Object()) As Object
-                Dim value As Object = Microsoft.VisualBasic.Interaction.CallByName(target, member, kind, args)
-                If value IsNot Nothing AndAlso System.Runtime.InteropServices.Marshal.IsComObject(value) Then held.Add(value)
-                Return value
-            End Function
-        Dim getKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Get
-        Dim letKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Let
-        Dim methodKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Method
-        Try
-            app = Microsoft.VisualBasic.Interaction.CreateObject("Excel.Application")
-            held.Add(app)
-            xl(app, "Visible", letKind, New Object() {False})
-            xl(app, "DisplayAlerts", letKind, New Object() {False})
-            xl(app, "EnableEvents", letKind, New Object() {False})
-            xl(app, "AskToUpdateLinks", letKind, New Object() {False})
-            xl(app, "AutomationSecurity", letKind, New Object() {3})
-            Dim books As Object = xl(app, "Workbooks", getKind, New Object() {})
-            book = xl(books, "Open", methodKind, New Object() {crmPath, 0, True, System.Type.Missing,
-                "", "", True, System.Type.Missing, System.Type.Missing, False, False, System.Type.Missing, False, False, 0})
-            Dim sheets As Object = xl(book, "Worksheets", getKind, New Object() {})
-            Dim sheetName As String = configText("CrmGroupSheetName").Trim()
-            Dim sheet As Object = Nothing
-            If sheetName.Length = 0 Then
-                sheet = xl(sheets, "Item", getKind, New Object() {1})
-            Else
-                Dim sheetCount As Integer = System.Convert.ToInt32(xl(sheets, "Count", getKind, New Object() {}), inv)
-                For i As Integer = 1 To sheetCount
-                    Dim candidate As Object = xl(sheets, "Item", getKind, New Object() {i})
-                    If String.Equals(System.Convert.ToString(xl(candidate, "Name", getKind, New Object() {}), inv), sheetName, comparison) Then
-                        sheet = candidate
-                        Exit For
-                    End If
-                Next
-                If sheet Is Nothing Then Throw New System.IO.InvalidDataException("CRM worksheet does not exist: " & sheetName)
-            End If
-            Dim firstRow As Object = xl(sheet, "Range", getKind, New Object() {"1:1"})
-            Dim headers As System.Collections.Generic.Dictionary(Of String, Integer) = headerMap(
-                TryCast(xl(firstRow, "Value2", getKind, New Object() {}), System.Array))
-            Dim cells As Object = xl(sheet, "Cells", getKind, New Object() {})
-            Dim rows As Object = xl(sheet, "Rows", getKind, New Object() {})
-            Dim rowLimit As Integer = System.Convert.ToInt32(xl(rows, "Count", getKind, New Object() {}), inv)
-            Dim lastRow As Integer = 1
-            For Each col As Integer In New Integer() {headers("Group Name"), headers("Business Emails")}
-                Dim bottom As Object = xl(cells, "Item", getKind, New Object() {rowLimit, col})
-                Dim lastCell As Object = xl(bottom, "End", getKind, New Object() {-4162})
-                lastRow = System.Math.Max(lastRow, System.Convert.ToInt32(xl(lastCell, "Row", getKind, New Object() {}), inv))
-            Next
-            If lastRow < 2 Then Throw New System.IO.InvalidDataException("CRM contains headers but no routing rows.")
-            Dim lastCol As Integer = System.Math.Max(headers("Group Name"), headers("Business Emails"))
-            Dim firstCell As Object = xl(cells, "Item", getKind, New Object() {1, 1})
-            Dim finalCell As Object = xl(cells, "Item", getKind, New Object() {lastRow, lastCol})
-            Dim dataRange As Object = xl(sheet, "Range", getKind, New Object() {firstCell, finalCell})
-            Return TryCast(xl(dataRange, "Value2", getKind, New Object() {}), System.Array)
-        Catch
-            readFailed = True
-            Throw
-        Finally
-            If book IsNot Nothing Then
-                Try
-                    Microsoft.VisualBasic.Interaction.CallByName(book, "Close", methodKind, False)
-                Catch ex As System.Exception
-                    cleanupFailure = ex
-                End Try
-            End If
-            If app IsNot Nothing Then
-                Try
-                    Microsoft.VisualBasic.Interaction.CallByName(app, "Quit", methodKind)
-                Catch ex As System.Exception
-                    If cleanupFailure Is Nothing Then cleanupFailure = ex
-                End Try
-            End If
-            For i As Integer = held.Count - 1 To 0 Step -1
-                Try
-                    If System.Runtime.InteropServices.Marshal.IsComObject(held(i)) Then
-                        System.Runtime.InteropServices.Marshal.ReleaseComObject(held(i))
-                    End If
-                Catch ex As System.Exception
-                    If cleanupFailure Is Nothing Then cleanupFailure = ex
-                End Try
-            Next
-            If Not readFailed AndAlso cleanupFailure IsNot Nothing Then
-                Throw New System.IO.IOException("The CRM Excel instance could not close cleanly.", cleanupFailure)
-            End If
-        End Try
-    End Function
-
-Dim raw As System.Array = readCrm()
-Dim columns As System.Collections.Generic.Dictionary(Of String, Integer) = headerMap(raw)
-Dim groupColumn As Integer = raw.GetLowerBound(1) + columns("Group Name") - 1
-Dim emailColumn As Integer = raw.GetLowerBound(1) + columns("Business Emails") - 1
-Dim groupRows As New System.Collections.Generic.Dictionary(Of String, System.Collections.Generic.List(Of Integer))(cmp)
-For r As Integer = raw.GetLowerBound(0) + 1 To raw.GetUpperBound(0)
-    Dim groupValue As Object = raw.GetValue(r, groupColumn)
-    Dim group As String = System.Convert.ToString(groupValue, inv).Trim()
-    Dim emails As String = System.Convert.ToString(raw.GetValue(r, emailColumn), inv).Trim()
-    Dim excelRow As Integer = r - raw.GetLowerBound(0) + 1
-    If group.Length = 0 Then
-        If emails.Length > 0 Then Throw New System.IO.InvalidDataException("CRM row " & excelRow.ToString(inv) & ": Business Emails has a value but Group Name is empty.")
-        Continue For
-    End If
-    If Not TypeOf groupValue Is String Then Throw New System.IO.InvalidDataException("CRM row " & excelRow.ToString(inv) & ": Group Name must be text.")
-    If Not groupRows.ContainsKey(group) Then groupRows.Add(group, New System.Collections.Generic.List(Of Integer)())
-    groupRows(group).Add(r)
-Next
-If groupRows.Count = 0 Then Throw New System.IO.InvalidDataException("CRM contains no group names.")
-
-Dim subjectTemplate As String = configText("EmailSubject").Trim()
-If subjectTemplate.IndexOfAny(New Char() {ChrW(13), ChrW(10)}) >= 0 Then
-    Throw New System.IO.InvalidDataException("EmailSubject must be one line.")
-End If
-Dim bodyTemplate As String = configText("EmailBodyHtml")
-Dim RunTimestamp As System.DateTime = System.DateTime.Now
-Dim html As System.Func(Of String, String) = Function(value As String) System.Net.WebUtility.HtmlEncode(value)
-Dim plan As New System.Data.DataTable("MailPlan")
-For Each name As String In New String() {"GroupName", "To", "AttachmentPath", "Subject", "BodyHtml", "StatePath", "Status"}
-    plan.Columns.Add(name, GetType(String))
-Next
-Dim stateFolder As String = System.IO.Path.Combine(periodFolder, "_logs", "EmailDispatch")
-Dim candidates As New System.Collections.Generic.List(Of String)()
-For Each filePath As String In System.IO.Directory.GetFiles(periodFolder, "*", System.IO.SearchOption.TopDirectoryOnly)
-    Dim fileName As String = System.IO.Path.GetFileName(filePath)
-    If fileName.StartsWith("~$", System.StringComparison.Ordinal) Then Continue For
-    If String.Equals(System.IO.Path.GetExtension(filePath), ".xlsx", comparison) AndAlso
-       fileName.StartsWith(prefix & " - ", comparison) Then candidates.Add(filePath)
-Next
-candidates.Sort(cmp)
-If candidates.Count = 0 Then Throw New System.IO.InvalidDataException("No matching group .xlsx files exist in: " & periodFolder)
-Dim matched As New System.Collections.Generic.HashSet(Of String)(cmp)
-Dim alreadySubmitted As Integer = 0
-For Each filePath As String In candidates
-    Dim stem As String = System.IO.Path.GetFileNameWithoutExtension(filePath)
-    Dim group As String = stem.Substring(prefix.Length + 3)
-    If group.Length = 0 OrElse Not groupRows.ContainsKey(group) Then
-        Throw New System.IO.InvalidDataException("Output file has no exact CRM Group Name match: " & System.IO.Path.GetFileName(filePath))
-    End If
-    If Not matched.Add(group) Then Throw New System.IO.InvalidDataException("More than one output workbook matches group: " & group)
-    For Each ch As Char In group
-        If Char.IsControl(ch) Then Throw New System.IO.InvalidDataException("A group filename contains a control character.")
-    Next
-    Dim recipients As New System.Collections.Generic.HashSet(Of String)(cmp)
-    For Each r As Integer In groupRows(group)
-        Dim cell As Object = raw.GetValue(r, emailColumn)
-        Dim value As String = System.Convert.ToString(cell, inv).Trim()
-        If value.Length = 0 Then Continue For
-        Dim excelRow As Integer = r - raw.GetLowerBound(0) + 1
-        If Not TypeOf cell Is String Then Throw New System.IO.InvalidDataException("CRM row " & excelRow.ToString(inv) & ": Business Emails must contain text addresses.")
-        For Each part As String In System.Text.RegularExpressions.Regex.Split(value, "[;,\r\n]+")
-            Dim email As String = part.Trim()
-            If email.Length = 0 Then Continue For
-            Try
-                Dim address As New System.Net.Mail.MailAddress(email)
-                If address.DisplayName.Length > 0 OrElse Not String.Equals(address.Address, email, comparison) Then Throw New System.FormatException()
-                recipients.Add(address.Address)
-            Catch ex As System.FormatException
-                Throw New System.IO.InvalidDataException("CRM row " & excelRow.ToString(inv) & ": invalid Business Emails; use email addresses separated by semicolons.")
-            End Try
-        Next
-    Next
-    If recipients.Count = 0 Then Throw New System.IO.InvalidDataException("Business Emails is empty for output group: " & group)
-    Dim statePath As String = System.IO.Path.Combine(stateFolder, "mail-" & group & ".status")
-    If System.IO.File.Exists(statePath) Then
-        If String.Equals(System.IO.File.ReadAllText(statePath).Trim(), "Submitted", System.StringComparison.Ordinal) Then
-            alreadySubmitted += 1
-            Continue For
-        End If
-        Throw New System.IO.InvalidDataException("A previous email attempt needs review before rerun: " & System.IO.Path.GetFileName(statePath))
-    End If
-    Using stream As New System.IO.FileStream(filePath, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.Read)
-        If stream.Length = 0 Then Throw New System.IO.InvalidDataException("Output workbook is empty: " & System.IO.Path.GetFileName(filePath))
-    End Using
-    Dim addresses As New System.Collections.Generic.List(Of String)(recipients)
-    addresses.Sort(cmp)
-    Dim subject As String = subjectTemplate.Replace("{{GROUP_NAME}}", group).Replace("{{REPORT_PERIOD}}", periodLabel)
-    Dim body As String = bodyTemplate.
-        Replace("{{STATUS_TEXT}}", "COMPLETED").
-        Replace("{{RESULT_TEXT}}", "Download completed successfully").
-        Replace("{{MESSAGE_HTML}}", configText("Email_SuccessMessage")).
-        Replace("{{PRIMARY_COLOR}}", configText("Email_PrimaryColor")).
-        Replace("{{ACCENT_COLOR}}", configText("Email_AccentColor")).
-        Replace("{{RUN_DATE}}", RunTimestamp.ToString(configText("Email_DateFormat"), inv)).
-        Replace("{{RUN_TIME}}", RunTimestamp.ToString(configText("Email_TimeFormat"), inv)).
-        Replace("{{FOLDER_1}}", html(filePath)).
-        Replace("{{REPORT_NAME}}", html(System.IO.Path.GetFileNameWithoutExtension(filePath))).
-        Replace("{{GROUP_NAME}}", html(group)).
-        Replace("{{REPORT_PERIOD}}", html(periodLabel))
-    If subject.Contains("{{") OrElse subject.Contains("}}") OrElse body.Contains("{{") OrElse body.Contains("}}") Then
-        Throw New System.IO.InvalidDataException("EmailSubject / EmailBodyHtml contains an unsupported or misspelled placeholder.")
-    End If
-    plan.Rows.Add(New Object() {group, String.Join(";", addresses.ToArray()), filePath, subject, body, statePath, "Ready"})
-Next
-System.IO.Directory.CreateDirectory(stateFolder)
-plan.ExtendedProperties("AlreadySubmitted") = alreadySubmitted
-plan.ExtendedProperties("PeriodFolder") = periodFolder
-out_MailPlan = plan
-]]></ui:InvokeCode.Code>
+              <Sequence DisplayName="MAIL - Distribution Steps" sap:VirtualizedContainerService.HintSize="624,2456" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="MAIL - Log Start" sap:VirtualizedContainerService.HintSize="590,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[BusinessMail] Started | Frequency=&quot; &amp; in_Frequency &amp; &quot; | Period=&quot; &amp; in_ReportPeriod]"/>
+                <ui:InvokeCode sap2010:Annotation.AnnotationText="Prepares every group email before any Outlook submission. Config is Dictionary(Of String, Object)." Code="' Paste this entire file into ONE Invoke Code activity.&#13;&#10;' DisplayName: MAIL - Prepare Business Emails&#13;&#10;' Language: VBNet | ContinueOnError: False&#13;&#10;'&#13;&#10;' Invoke Code &gt; Edit Arguments:&#13;&#10;' in_Config       | In  | System.Collections.Generic.Dictionary(Of String, Object)&#13;&#10;' in_ReportPeriod | In  | System.String (Monthly: yyyy-MM or yyyy-MM-dd; Daily: yyyy-MM-dd)&#13;&#10;' in_Frequency    | In  | System.String (Monthly or Daily)&#13;&#10;' out_MailPlan    | Out | System.Data.DataTable (map to dtMailPlan)&#13;&#10;'&#13;&#10;' Required Config keys:&#13;&#10;' groupOutputRoot_Folder, CrmGroupFilePath, EmailSubject, EmailBodyHtml,&#13;&#10;' Email_SuccessMessage, Email_PrimaryColor, Email_AccentColor,&#13;&#10;' Email_DateFormat, Email_TimeFormat. Monthly uses MonthlyReportName.&#13;&#10;' DailyReportName supplies the exact daily prefix. If omitted, Daily_ is used.&#13;&#10;' Existing monthly configurations can use FileNamePrefix when MonthlyReportName is absent.&#13;&#10;' groupOutputRoot_Folder is the final group workbook root.&#13;&#10;' MonthlyGroupOutputRoot_Folder can override it for Monthly.&#13;&#10;' Optional Config keys: CrmGroupSheetName (blank = first worksheet),&#13;&#10;' OutlookAccount (used by Send Outlook Mail Message outside this code).&#13;&#10;'&#13;&#10;' Put the complete success HTML template in EmailBodyHtml.&#13;&#10;' Email_SuccessMessage is trusted HTML; inserted group/file/period values are encoded.&#13;&#10;' {{REPORT_NAME}} is the current attachment filename without its extension.&#13;&#10;' {{RUN_DATE}} / {{RUN_TIME}} use the robot computer's local run timestamp.&#13;&#10;' Monthly: &lt;root&gt;/&lt;yyyy&gt;/&lt;MMM&gt;/&lt;MonthlyReportName&gt; - &lt;Group Name&gt;.xlsx.&#13;&#10;' Daily: &lt;root&gt;/&lt;MMMM&gt;/&lt;dd&gt;/&lt;DailyReportName&gt;&lt;Group Name&gt;.xlsx.&#13;&#10;' Native Outlook submission, state reservation, logs and Try Catch remain in the XAML.&#13;&#10;' This code prepares and validates the complete plan BEFORE any email is submitted.&#13;&#10;' Keep the current SendBusinessReports.xaml Try Catch, For Each and reservation activities.&#13;&#10;' Send Outlook Mail Message mappings inside For Each CurrentRow As System.Data.DataRow:&#13;&#10;' To                    = CurrentRow(&quot;To&quot;).ToString()&#13;&#10;' Subject               = CurrentRow(&quot;Subject&quot;).ToString()&#13;&#10;' Body                  = CurrentRow(&quot;BodyHtml&quot;).ToString()&#13;&#10;' AttachmentsCollection = New String() {CurrentRow(&quot;AttachmentPath&quot;).ToString()}&#13;&#10;' IsBodyHtml = True | IsDraft = False | ContinueOnError = False | TimeoutMS = 60000&#13;&#10;' Account = If(in_Config.ContainsKey(&quot;OutlookAccount&quot;),&#13;&#10;'   System.Convert.ToString(in_Config(&quot;OutlookAccount&quot;), System.Globalization.CultureInfo.InvariantCulture).Trim(), String.Empty)&#13;&#10;' Keep state files under _logs/EmailDispatch. Daily statuses are grouped by report year.&#13;&#10;' Never retry an uncertain send automatically.&#13;&#10;' Submitted means the Outlook activity returned successfully; it is not delivery confirmation.&#13;&#10;' Read BOTH Settings and Constants into the same Dictionary(Of String, Object) during Initialization.&#13;&#10;' OutputRootFolder is retained in Config for the producer process; this code does not read it.&#13;&#10;' Exception Assign expressions are supplied separately as ExceptionMail_Expressions.txt.&#13;&#10;&#13;&#10;out_MailPlan = Nothing&#13;&#10;Dim inv As System.Globalization.CultureInfo = System.Globalization.CultureInfo.InvariantCulture&#13;&#10;Dim cmp As System.StringComparer = System.StringComparer.OrdinalIgnoreCase&#13;&#10;Dim comparison As System.StringComparison = System.StringComparison.OrdinalIgnoreCase&#13;&#10;&#13;&#10;If in_Config Is Nothing Then Throw New System.IO.InvalidDataException(&quot;Config is Nothing.&quot;)&#13;&#10;Dim configText As System.Func(Of String, String) =&#13;&#10;    Function(key As String) As String&#13;&#10;        Dim configValue As Object = Nothing&#13;&#10;        If Not in_Config.TryGetValue(key, configValue) OrElse&#13;&#10;           configValue Is Nothing OrElse configValue Is System.DBNull.Value Then&#13;&#10;            Return String.Empty&#13;&#10;        End If&#13;&#10;        Return System.Convert.ToString(configValue, inv)&#13;&#10;    End Function&#13;&#10;&#13;&#10;For Each key As String In New String() {&#13;&#10;    &quot;EmailSubject&quot;, &quot;EmailBodyHtml&quot;,&#13;&#10;    &quot;Email_SuccessMessage&quot;, &quot;Email_PrimaryColor&quot;, &quot;Email_AccentColor&quot;,&#13;&#10;    &quot;Email_DateFormat&quot;, &quot;Email_TimeFormat&quot;&#13;&#10;}&#13;&#10;    If String.IsNullOrWhiteSpace(configText(key)) Then&#13;&#10;        Throw New System.IO.InvalidDataException(&quot;Missing Config value: &quot; &amp; key)&#13;&#10;    End If&#13;&#10;Next&#13;&#10;&#13;&#10;For Each key As String In New String() {&quot;Email_PrimaryColor&quot;, &quot;Email_AccentColor&quot;}&#13;&#10;    If Not System.Text.RegularExpressions.Regex.IsMatch(configText(key), &quot;^#[0-9A-Fa-f]{6}$&quot;) Then&#13;&#10;        Throw New System.IO.InvalidDataException(key &amp; &quot; must be a six-digit HTML hex color, for example #003B70.&quot;)&#13;&#10;    End If&#13;&#10;Next&#13;&#10;Try&#13;&#10;    For Each key As String In New String() {&quot;Email_DateFormat&quot;, &quot;Email_TimeFormat&quot;}&#13;&#10;        System.DateTime.Now.ToString(configText(key), inv)&#13;&#10;    Next&#13;&#10;Catch ex As System.FormatException&#13;&#10;    Throw New System.IO.InvalidDataException(&quot;Email_DateFormat or Email_TimeFormat is not a valid .NET date/time format.&quot;, ex)&#13;&#10;End Try&#13;&#10;&#13;&#10;Dim frequency As String = If(in_Frequency, String.Empty).Trim()&#13;&#10;If Not String.Equals(frequency, &quot;Monthly&quot;, comparison) AndAlso Not String.Equals(frequency, &quot;Daily&quot;, comparison) Then&#13;&#10;    Throw New System.IO.InvalidDataException(&quot;in_Frequency must be Monthly or Daily.&quot;)&#13;&#10;End If&#13;&#10;Dim isDaily As Boolean = String.Equals(frequency, &quot;Daily&quot;, comparison)&#13;&#10;Dim periodText As String = If(in_ReportPeriod, String.Empty).Trim()&#13;&#10;Dim periodDate As System.DateTime&#13;&#10;Dim periodFormats As String() = If(isDaily, New String() {&quot;yyyy-MM-dd&quot;}, New String() {&quot;yyyy-MM&quot;, &quot;yyyy-MM-dd&quot;})&#13;&#10;If Not System.DateTime.TryParseExact(periodText, periodFormats, inv,&#13;&#10;    System.Globalization.DateTimeStyles.None, periodDate) Then&#13;&#10;    Throw New System.IO.InvalidDataException(If(isDaily, &quot;Daily in_ReportPeriod must be yyyy-MM-dd.&quot;, &quot;Monthly in_ReportPeriod must be yyyy-MM or yyyy-MM-dd.&quot;))&#13;&#10;End If&#13;&#10;Dim periodLabel As String = periodDate.ToString(If(isDaily, &quot;dd MMMM yyyy&quot;, &quot;MMMM yyyy&quot;), inv)&#13;&#10;Dim prefixKey As String = If(isDaily, &quot;DailyReportName&quot;, &quot;MonthlyReportName&quot;)&#13;&#10;If Not isDaily AndAlso Not in_Config.ContainsKey(prefixKey) Then prefixKey = &quot;FileNamePrefix&quot;&#13;&#10;Dim prefix As String = configText(prefixKey).Trim()&#13;&#10;If isDaily AndAlso Not in_Config.ContainsKey(prefixKey) Then prefix = &quot;Daily_&quot;&#13;&#10;If prefix.Length = 0 Then Throw New System.IO.InvalidDataException(&quot;Missing Config value: &quot; &amp; prefixKey)&#13;&#10;If prefix.IndexOfAny((&quot;&lt;&gt;:&quot;&quot;/\|?*&quot;).ToCharArray()) &gt;= 0 Then&#13;&#10;    Throw New System.IO.InvalidDataException(prefixKey &amp; &quot; contains an invalid filename character.&quot;)&#13;&#10;End If&#13;&#10;For Each ch As Char In prefix&#13;&#10;    If Char.IsControl(ch) Then Throw New System.IO.InvalidDataException(prefixKey &amp; &quot; contains a control character.&quot;)&#13;&#10;Next&#13;&#10;Dim fileNameStart As String = If(isDaily, prefix, prefix &amp; &quot; - &quot;)&#13;&#10;&#13;&#10;Dim reportRootKey As String = &quot;groupOutputRoot_Folder&quot;&#13;&#10;If Not isDaily AndAlso Not String.IsNullOrWhiteSpace(configText(&quot;MonthlyGroupOutputRoot_Folder&quot;)) Then&#13;&#10;    reportRootKey = &quot;MonthlyGroupOutputRoot_Folder&quot;&#13;&#10;End If&#13;&#10;For Each key As String In New String() {reportRootKey, &quot;CrmGroupFilePath&quot;}&#13;&#10;    Dim pathValue As String = configText(key).Trim()&#13;&#10;    If pathValue.Length = 0 Then Throw New System.IO.InvalidDataException(&quot;Missing Config value: &quot; &amp; key)&#13;&#10;    If Not System.IO.Path.IsPathRooted(pathValue) OrElse&#13;&#10;       (System.Environment.OSVersion.Platform = System.PlatformID.Win32NT AndAlso&#13;&#10;        System.IO.Path.GetPathRoot(pathValue).Length &lt; 3) Then&#13;&#10;        Throw New System.IO.InvalidDataException(key &amp; &quot; must be an absolute local or UNC path.&quot;)&#13;&#10;    End If&#13;&#10;Next&#13;&#10;Dim crmPath As String = System.IO.Path.GetFullPath(configText(&quot;CrmGroupFilePath&quot;).Trim())&#13;&#10;Dim reportRoot As String = System.IO.Path.GetFullPath(configText(reportRootKey).Trim())&#13;&#10;Dim reportYear As String = periodDate.ToString(&quot;yyyy&quot;, inv)&#13;&#10;Dim monthlyFolder As String = System.IO.Path.Combine(reportRoot, reportYear, periodDate.ToString(&quot;MMM&quot;, inv))&#13;&#10;Dim dayFolderName As String = periodDate.ToString(&quot;dd&quot;, inv)&#13;&#10;Dim periodFolder As String = If(isDaily,&#13;&#10;    System.IO.Path.Combine(reportRoot, periodDate.ToString(&quot;MMMM&quot;, inv), dayFolderName),&#13;&#10;    monthlyFolder)&#13;&#10;If Not System.IO.File.Exists(crmPath) Then Throw New System.IO.InvalidDataException(&quot;CRM Group workbook does not exist: &quot; &amp; crmPath)&#13;&#10;If Not System.IO.Directory.Exists(periodFolder) Then Throw New System.IO.InvalidDataException(&quot;Reporting period folder does not exist: &quot; &amp; periodFolder)&#13;&#10;&#13;&#10;Dim headerMap As System.Func(Of System.Array, System.Collections.Generic.Dictionary(Of String, Integer)) =&#13;&#10;    Function(values As System.Array) As System.Collections.Generic.Dictionary(Of String, Integer)&#13;&#10;        If values Is Nothing OrElse values.Rank &lt;&gt; 2 Then&#13;&#10;            Throw New System.IO.InvalidDataException(&quot;CRM must have headers in row 1 and data below them.&quot;)&#13;&#10;        End If&#13;&#10;        Dim headers As New System.Collections.Generic.Dictionary(Of String, Integer)(cmp)&#13;&#10;        For c As Integer = values.GetLowerBound(1) To values.GetUpperBound(1)&#13;&#10;            Dim label As String = System.Text.RegularExpressions.Regex.Replace(&#13;&#10;                System.Convert.ToString(values.GetValue(values.GetLowerBound(0), c), inv).Trim(), &quot;\s+&quot;, &quot; &quot;)&#13;&#10;            If Not String.Equals(label, &quot;Group Name&quot;, comparison) AndAlso&#13;&#10;               Not String.Equals(label, &quot;Business Emails&quot;, comparison) Then Continue For&#13;&#10;            If headers.ContainsKey(label) Then Throw New System.IO.InvalidDataException(&quot;Duplicate CRM header: &quot; &amp; label)&#13;&#10;            headers.Add(label, c - values.GetLowerBound(1) + 1)&#13;&#10;        Next&#13;&#10;        For Each label As String In New String() {&quot;Group Name&quot;, &quot;Business Emails&quot;}&#13;&#10;            If Not headers.ContainsKey(label) Then Throw New System.IO.InvalidDataException(&quot;Missing CRM header in row 1: &quot; &amp; label)&#13;&#10;        Next&#13;&#10;        Return headers&#13;&#10;    End Function&#13;&#10;&#13;&#10;Dim readCrm As System.Func(Of System.Array) =&#13;&#10;    Function() As System.Array&#13;&#10;        Dim held As New System.Collections.Generic.List(Of Object)()&#13;&#10;        Dim app As Object = Nothing&#13;&#10;        Dim book As Object = Nothing&#13;&#10;        Dim readFailed As Boolean = False&#13;&#10;        Dim cleanupFailure As System.Exception = Nothing&#13;&#10;        Dim xl As System.Func(Of Object, String, Microsoft.VisualBasic.CallType, Object(), Object) =&#13;&#10;            Function(target As Object, member As String, kind As Microsoft.VisualBasic.CallType, args As Object()) As Object&#13;&#10;                Dim value As Object = Microsoft.VisualBasic.Interaction.CallByName(target, member, kind, args)&#13;&#10;                If value IsNot Nothing AndAlso System.Runtime.InteropServices.Marshal.IsComObject(value) Then held.Add(value)&#13;&#10;                Return value&#13;&#10;            End Function&#13;&#10;        Dim getKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Get&#13;&#10;        Dim letKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Let&#13;&#10;        Dim methodKind As Microsoft.VisualBasic.CallType = Microsoft.VisualBasic.CallType.Method&#13;&#10;        Try&#13;&#10;            app = Microsoft.VisualBasic.Interaction.CreateObject(&quot;Excel.Application&quot;)&#13;&#10;            held.Add(app)&#13;&#10;            xl(app, &quot;Visible&quot;, letKind, New Object() {False})&#13;&#10;            xl(app, &quot;DisplayAlerts&quot;, letKind, New Object() {False})&#13;&#10;            xl(app, &quot;EnableEvents&quot;, letKind, New Object() {False})&#13;&#10;            xl(app, &quot;AskToUpdateLinks&quot;, letKind, New Object() {False})&#13;&#10;            xl(app, &quot;AutomationSecurity&quot;, letKind, New Object() {3})&#13;&#10;            Dim books As Object = xl(app, &quot;Workbooks&quot;, getKind, New Object() {})&#13;&#10;            book = xl(books, &quot;Open&quot;, methodKind, New Object() {crmPath, 0, True, System.Type.Missing,&#13;&#10;                &quot;&quot;, &quot;&quot;, True, System.Type.Missing, System.Type.Missing, False, False, System.Type.Missing, False, False, 0})&#13;&#10;            Dim sheets As Object = xl(book, &quot;Worksheets&quot;, getKind, New Object() {})&#13;&#10;            Dim sheetName As String = configText(&quot;CrmGroupSheetName&quot;).Trim()&#13;&#10;            Dim sheet As Object = Nothing&#13;&#10;            If sheetName.Length = 0 Then&#13;&#10;                sheet = xl(sheets, &quot;Item&quot;, getKind, New Object() {1})&#13;&#10;            Else&#13;&#10;                Dim sheetCount As Integer = System.Convert.ToInt32(xl(sheets, &quot;Count&quot;, getKind, New Object() {}), inv)&#13;&#10;                For i As Integer = 1 To sheetCount&#13;&#10;                    Dim candidate As Object = xl(sheets, &quot;Item&quot;, getKind, New Object() {i})&#13;&#10;                    If String.Equals(System.Convert.ToString(xl(candidate, &quot;Name&quot;, getKind, New Object() {}), inv), sheetName, comparison) Then&#13;&#10;                        sheet = candidate&#13;&#10;                        Exit For&#13;&#10;                    End If&#13;&#10;                Next&#13;&#10;                If sheet Is Nothing Then Throw New System.IO.InvalidDataException(&quot;CRM worksheet does not exist: &quot; &amp; sheetName)&#13;&#10;            End If&#13;&#10;            Dim firstRow As Object = xl(sheet, &quot;Range&quot;, getKind, New Object() {&quot;1:1&quot;})&#13;&#10;            Dim headers As System.Collections.Generic.Dictionary(Of String, Integer) = headerMap(&#13;&#10;                TryCast(xl(firstRow, &quot;Value2&quot;, getKind, New Object() {}), System.Array))&#13;&#10;            Dim cells As Object = xl(sheet, &quot;Cells&quot;, getKind, New Object() {})&#13;&#10;            Dim rows As Object = xl(sheet, &quot;Rows&quot;, getKind, New Object() {})&#13;&#10;            Dim rowLimit As Integer = System.Convert.ToInt32(xl(rows, &quot;Count&quot;, getKind, New Object() {}), inv)&#13;&#10;            Dim lastRow As Integer = 1&#13;&#10;            For Each col As Integer In New Integer() {headers(&quot;Group Name&quot;), headers(&quot;Business Emails&quot;)}&#13;&#10;                Dim bottom As Object = xl(cells, &quot;Item&quot;, getKind, New Object() {rowLimit, col})&#13;&#10;                Dim lastCell As Object = xl(bottom, &quot;End&quot;, getKind, New Object() {-4162})&#13;&#10;                lastRow = System.Math.Max(lastRow, System.Convert.ToInt32(xl(lastCell, &quot;Row&quot;, getKind, New Object() {}), inv))&#13;&#10;            Next&#13;&#10;            If lastRow &lt; 2 Then Throw New System.IO.InvalidDataException(&quot;CRM contains headers but no routing rows.&quot;)&#13;&#10;            Dim lastCol As Integer = System.Math.Max(headers(&quot;Group Name&quot;), headers(&quot;Business Emails&quot;))&#13;&#10;            Dim firstCell As Object = xl(cells, &quot;Item&quot;, getKind, New Object() {1, 1})&#13;&#10;            Dim finalCell As Object = xl(cells, &quot;Item&quot;, getKind, New Object() {lastRow, lastCol})&#13;&#10;            Dim dataRange As Object = xl(sheet, &quot;Range&quot;, getKind, New Object() {firstCell, finalCell})&#13;&#10;            Return TryCast(xl(dataRange, &quot;Value2&quot;, getKind, New Object() {}), System.Array)&#13;&#10;        Catch&#13;&#10;            readFailed = True&#13;&#10;            Throw&#13;&#10;        Finally&#13;&#10;            If book IsNot Nothing Then&#13;&#10;                Try&#13;&#10;                    Microsoft.VisualBasic.Interaction.CallByName(book, &quot;Close&quot;, methodKind, False)&#13;&#10;                Catch ex As System.Exception&#13;&#10;                    cleanupFailure = ex&#13;&#10;                End Try&#13;&#10;            End If&#13;&#10;            If app IsNot Nothing Then&#13;&#10;                Try&#13;&#10;                    Microsoft.VisualBasic.Interaction.CallByName(app, &quot;Quit&quot;, methodKind)&#13;&#10;                Catch ex As System.Exception&#13;&#10;                    If cleanupFailure Is Nothing Then cleanupFailure = ex&#13;&#10;                End Try&#13;&#10;            End If&#13;&#10;            For i As Integer = held.Count - 1 To 0 Step -1&#13;&#10;                Try&#13;&#10;                    If System.Runtime.InteropServices.Marshal.IsComObject(held(i)) Then&#13;&#10;                        System.Runtime.InteropServices.Marshal.ReleaseComObject(held(i))&#13;&#10;                    End If&#13;&#10;                Catch ex As System.Exception&#13;&#10;                    If cleanupFailure Is Nothing Then cleanupFailure = ex&#13;&#10;                End Try&#13;&#10;            Next&#13;&#10;            If Not readFailed AndAlso cleanupFailure IsNot Nothing Then&#13;&#10;                Throw New System.IO.IOException(&quot;The CRM Excel instance could not close cleanly.&quot;, cleanupFailure)&#13;&#10;            End If&#13;&#10;        End Try&#13;&#10;    End Function&#13;&#10;&#13;&#10;Dim raw As System.Array = readCrm()&#13;&#10;Dim columns As System.Collections.Generic.Dictionary(Of String, Integer) = headerMap(raw)&#13;&#10;Dim groupColumn As Integer = raw.GetLowerBound(1) + columns(&quot;Group Name&quot;) - 1&#13;&#10;Dim emailColumn As Integer = raw.GetLowerBound(1) + columns(&quot;Business Emails&quot;) - 1&#13;&#10;Dim groupRows As New System.Collections.Generic.Dictionary(Of String, System.Collections.Generic.List(Of Integer))(cmp)&#13;&#10;For r As Integer = raw.GetLowerBound(0) + 1 To raw.GetUpperBound(0)&#13;&#10;    Dim groupValue As Object = raw.GetValue(r, groupColumn)&#13;&#10;    Dim Group As String = System.Convert.ToString(groupValue, inv).Trim()&#13;&#10;    Dim emails As String = System.Convert.ToString(raw.GetValue(r, emailColumn), inv).Trim()&#13;&#10;    Dim excelRow As Integer = r - raw.GetLowerBound(0) + 1&#13;&#10;    If Group.Length = 0 Then&#13;&#10;        If emails.Length &gt; 0 Then Throw New System.IO.InvalidDataException(&quot;CRM row &quot; &amp; excelRow.ToString(inv) &amp; &quot;: Business Emails has a value but Group Name is empty.&quot;)&#13;&#10;        Continue For&#13;&#10;    End If&#13;&#10;    If Not TypeOf groupValue Is String Then Throw New System.IO.InvalidDataException(&quot;CRM row &quot; &amp; excelRow.ToString(inv) &amp; &quot;: Group Name must be text.&quot;)&#13;&#10;    If Not groupRows.ContainsKey(Group) Then groupRows.Add(Group, New System.Collections.Generic.List(Of Integer)())&#13;&#10;    groupRows(Group).Add(r)&#13;&#10;Next&#13;&#10;If groupRows.Count = 0 Then Throw New System.IO.InvalidDataException(&quot;CRM contains no group names.&quot;)&#13;&#10;&#13;&#10;Dim subjectTemplate As String = configText(&quot;EmailSubject&quot;).Trim()&#13;&#10;If subjectTemplate.IndexOfAny(New Char() {ChrW(13), ChrW(10)}) &gt;= 0 Then&#13;&#10;    Throw New System.IO.InvalidDataException(&quot;EmailSubject must be one line.&quot;)&#13;&#10;End If&#13;&#10;Dim bodyTemplate As String = configText(&quot;EmailBodyHtml&quot;)&#13;&#10;Dim RunTimestamp As System.DateTime = System.DateTime.Now&#13;&#10;Dim html As System.Func(Of String, String) = Function(value As String) System.Net.WebUtility.HtmlEncode(value)&#13;&#10;Dim plan As New System.Data.DataTable(&quot;MailPlan&quot;)&#13;&#10;For Each name As String In New String() {&quot;GroupName&quot;, &quot;To&quot;, &quot;AttachmentPath&quot;, &quot;Subject&quot;, &quot;BodyHtml&quot;, &quot;StatePath&quot;, &quot;Status&quot;}&#13;&#10;    plan.Columns.Add(name, GetType(String))&#13;&#10;Next&#13;&#10;Dim stateFolder As String = System.IO.Path.Combine(periodFolder, &quot;_logs&quot;, &quot;EmailDispatch&quot;)&#13;&#10;Dim previousDailyStateFolder As String = Nothing&#13;&#10;If isDaily Then&#13;&#10;    ' The daily workbook folders repeat each year. Keep each year's dispatch state separate.&#13;&#10;    stateFolder = System.IO.Path.Combine(stateFolder, reportYear)&#13;&#10;    previousDailyStateFolder = System.IO.Path.Combine(monthlyFolder, dayFolderName, &quot;_logs&quot;, &quot;EmailDispatch&quot;)&#13;&#10;End If&#13;&#10;Dim candidates As New System.Collections.Generic.List(Of String)()&#13;&#10;For Each filePath As String In System.IO.Directory.GetFiles(periodFolder, &quot;*&quot;, System.IO.SearchOption.TopDirectoryOnly)&#13;&#10;    Dim fileName As String = System.IO.Path.GetFileName(filePath)&#13;&#10;    If fileName.StartsWith(&quot;~$&quot;, System.StringComparison.Ordinal) Then Continue For&#13;&#10;    If String.Equals(System.IO.Path.GetExtension(filePath), &quot;.xlsx&quot;, comparison) AndAlso&#13;&#10;       fileName.StartsWith(fileNameStart, comparison) Then candidates.Add(filePath)&#13;&#10;Next&#13;&#10;candidates.Sort(cmp)&#13;&#10;If candidates.Count = 0 Then&#13;&#10;    Throw New System.IO.InvalidDataException(&quot;No matching group .xlsx files exist in: &quot; &amp; periodFolder &amp; &quot; | Expected prefix: &quot; &amp; fileNameStart)&#13;&#10;End If&#13;&#10;Dim matched As New System.Collections.Generic.HashSet(Of String)(cmp)&#13;&#10;Dim alreadySubmitted As Integer = 0&#13;&#10;For Each filePath As String In candidates&#13;&#10;    Dim stem As String = System.IO.Path.GetFileNameWithoutExtension(filePath)&#13;&#10;    Dim Group As String = stem.Substring(fileNameStart.Length)&#13;&#10;    If Group.Length = 0 OrElse Not groupRows.ContainsKey(Group) Then&#13;&#10;        Throw New System.IO.InvalidDataException(&quot;Output file has no exact CRM Group Name match: &quot; &amp; System.IO.Path.GetFileName(filePath))&#13;&#10;    End If&#13;&#10;    If Not matched.Add(Group) Then Throw New System.IO.InvalidDataException(&quot;More than one output workbook matches group: &quot; &amp; Group)&#13;&#10;    For Each ch As Char In Group&#13;&#10;        If Char.IsControl(ch) Then Throw New System.IO.InvalidDataException(&quot;A group filename contains a control character.&quot;)&#13;&#10;    Next&#13;&#10;    Dim recipients As New System.Collections.Generic.HashSet(Of String)(cmp)&#13;&#10;    For Each r As Integer In groupRows(Group)&#13;&#10;        Dim cell As Object = raw.GetValue(r, emailColumn)&#13;&#10;        Dim value As String = System.Convert.ToString(cell, inv).Trim()&#13;&#10;        If value.Length = 0 Then Continue For&#13;&#10;        Dim excelRow As Integer = r - raw.GetLowerBound(0) + 1&#13;&#10;        If Not TypeOf cell Is String Then Throw New System.IO.InvalidDataException(&quot;CRM row &quot; &amp; excelRow.ToString(inv) &amp; &quot;: Business Emails must contain text addresses.&quot;)&#13;&#10;        For Each part As String In System.Text.RegularExpressions.Regex.Split(value, &quot;[;,\r\n]+&quot;)&#13;&#10;            Dim email As String = part.Trim()&#13;&#10;            If email.Length = 0 Then Continue For&#13;&#10;            Try&#13;&#10;                Dim address As New System.Net.Mail.MailAddress(email)&#13;&#10;                If address.DisplayName.Length &gt; 0 OrElse Not String.Equals(address.Address, email, comparison) Then Throw New System.FormatException()&#13;&#10;                recipients.Add(address.Address)&#13;&#10;            Catch ex As System.FormatException&#13;&#10;                Throw New System.IO.InvalidDataException(&quot;CRM row &quot; &amp; excelRow.ToString(inv) &amp; &quot;: invalid Business Emails; use email addresses separated by semicolons.&quot;)&#13;&#10;            End Try&#13;&#10;        Next&#13;&#10;    Next&#13;&#10;    If recipients.Count = 0 Then Throw New System.IO.InvalidDataException(&quot;Business Emails is empty for output group: &quot; &amp; Group)&#13;&#10;    Dim stateFileName As String = &quot;mail-&quot; &amp; Group &amp; &quot;.status&quot;&#13;&#10;    Dim statePath As String = System.IO.Path.Combine(stateFolder, stateFileName)&#13;&#10;    Dim existingStatePath As String = Nothing&#13;&#10;    If System.IO.File.Exists(statePath) Then&#13;&#10;        existingStatePath = statePath&#13;&#10;    ElseIf previousDailyStateFolder IsNot Nothing Then&#13;&#10;        ' Honor statuses written before the daily workbook folder changed.&#13;&#10;        Dim previousStatePath As String = System.IO.Path.Combine(previousDailyStateFolder, stateFileName)&#13;&#10;        If System.IO.File.Exists(previousStatePath) Then existingStatePath = previousStatePath&#13;&#10;    End If&#13;&#10;    If existingStatePath IsNot Nothing Then&#13;&#10;        If String.Equals(System.IO.File.ReadAllText(existingStatePath).Trim(), &quot;Submitted&quot;, System.StringComparison.Ordinal) Then&#13;&#10;            alreadySubmitted += 1&#13;&#10;            Continue For&#13;&#10;        End If&#13;&#10;        Throw New System.IO.InvalidDataException(&quot;A previous email attempt needs review before rerun: &quot; &amp; System.IO.Path.GetFileName(existingStatePath))&#13;&#10;    End If&#13;&#10;    Using stream As New System.IO.FileStream(filePath, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.Read)&#13;&#10;        If stream.Length = 0 Then Throw New System.IO.InvalidDataException(&quot;Output workbook is empty: &quot; &amp; System.IO.Path.GetFileName(filePath))&#13;&#10;    End Using&#13;&#10;    Dim addresses As New System.Collections.Generic.List(Of String)(recipients)&#13;&#10;    addresses.Sort(cmp)&#13;&#10;    Dim reportName As String = System.IO.Path.GetFileNameWithoutExtension(filePath)&#13;&#10;    Dim subject As String = subjectTemplate.&#13;&#10;        Replace(&quot;{{GROUP_NAME}}&quot;, Group).&#13;&#10;        Replace(&quot;{{REPORT_PERIOD}}&quot;, periodLabel).&#13;&#10;        Replace(&quot;{{REPORT_NAME}}&quot;, reportName)&#13;&#10;    Dim body As String = bodyTemplate.&#13;&#10;        Replace(&quot;{{STATUS_TEXT}}&quot;, &quot;COMPLETED&quot;).&#13;&#10;        Replace(&quot;{{RESULT_TEXT}}&quot;, &quot;Report prepared successfully&quot;).&#13;&#10;        Replace(&quot;{{MESSAGE_HTML}}&quot;, configText(&quot;Email_SuccessMessage&quot;)).&#13;&#10;        Replace(&quot;{{PRIMARY_COLOR}}&quot;, configText(&quot;Email_PrimaryColor&quot;)).&#13;&#10;        Replace(&quot;{{ACCENT_COLOR}}&quot;, configText(&quot;Email_AccentColor&quot;)).&#13;&#10;        Replace(&quot;{{RUN_DATE}}&quot;, html(RunTimestamp.ToString(configText(&quot;Email_DateFormat&quot;), inv))).&#13;&#10;        Replace(&quot;{{RUN_TIME}}&quot;, html(RunTimestamp.ToString(configText(&quot;Email_TimeFormat&quot;), inv))).&#13;&#10;        Replace(&quot;{{FOLDER_1}}&quot;, html(filePath)).&#13;&#10;        Replace(&quot;{{REPORT_NAME}}&quot;, html(reportName)).&#13;&#10;        Replace(&quot;{{GROUP_NAME}}&quot;, html(Group)).&#13;&#10;        Replace(&quot;{{REPORT_PERIOD}}&quot;, html(periodLabel))&#13;&#10;    If subject.Contains(&quot;{{&quot;) OrElse subject.Contains(&quot;}}&quot;) OrElse body.Contains(&quot;{{&quot;) OrElse body.Contains(&quot;}}&quot;) Then&#13;&#10;        Throw New System.IO.InvalidDataException(&quot;EmailSubject / EmailBodyHtml contains an unsupported or misspelled placeholder.&quot;)&#13;&#10;    End If&#13;&#10;    plan.Rows.Add(New Object() {Group, String.Join(&quot;;&quot;, addresses.ToArray()), filePath, subject, body, statePath, &quot;Ready&quot;})&#13;&#10;Next&#13;&#10;System.IO.Directory.CreateDirectory(stateFolder)&#13;&#10;plan.ExtendedProperties(&quot;AlreadySubmitted&quot;) = alreadySubmitted&#13;&#10;plan.ExtendedProperties(&quot;PeriodFolder&quot;) = periodFolder&#13;&#10;out_MailPlan = plan" ContinueOnError="False" DisplayName="Private: MAIL - Prepare Business Emails" sap:VirtualizedContainerService.HintSize="590,197" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
                   <ui:InvokeCode.Arguments>
                     <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
                     <InArgument x:TypeArguments="x:String" x:Key="in_ReportPeriod">[in_ReportPeriod]</InArgument>
@@ -428,116 +139,142 @@ out_MailPlan = plan
                     <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_MailPlan">[dtMailPlan]</OutArgument>
                   </ui:InvokeCode.Arguments>
                 </ui:InvokeCode>
-                <ui:LogMessage DisplayName="MAIL - Log Plan" Level="Info" Message="[&quot;[BusinessMail] Plan ready | ToSend=&quot; &amp; dtMailPlan.Rows.Count.ToString() &amp; &quot; | AlreadySubmitted=&quot; &amp; dtMailPlan.ExtendedProperties(&quot;AlreadySubmitted&quot;).ToString()]"/>
-                <ForEach x:TypeArguments="sd:DataRow" DisplayName="MAIL - Send Each Group" Values="[dtMailPlan.Select()]">
-                  <ForEach.Body>
-                    <ActivityAction x:TypeArguments="sd:DataRow">
-                      <ActivityAction.Argument>
-                        <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
-                      </ActivityAction.Argument>
-                      <Sequence DisplayName="MAIL - Send Group Report">
-                        <Sequence.Variables>
-                          <Variable x:TypeArguments="si:FileStream" Name="claimStream"/>
-                        </Sequence.Variables>
-                        <TryCatch DisplayName="MAIL - Handle Group Email">
-                          <TryCatch.Try>
-                            <Sequence DisplayName="MAIL - Group Email Steps">
-                              <ui:LogMessage DisplayName="MAIL - Log Group Start" Level="Info" Message="[&quot;[BusinessMail] Sending | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString() &amp; &quot; | File=&quot; &amp; System.IO.Path.GetFileName(CurrentRow(&quot;AttachmentPath&quot;).ToString())]"/>
-                              <InvokeMethod DisplayName="MAIL - Reserve Group Email" MethodName="Open" TargetType="{x:Type si:File}">
-                                <InvokeMethod.Parameters>
-                                  <InArgument x:TypeArguments="x:String">[CurrentRow("StatePath").ToString()]</InArgument>
-                                  <InArgument x:TypeArguments="si:FileMode">[System.IO.FileMode.CreateNew]</InArgument>
-                                  <InArgument x:TypeArguments="si:FileAccess">[System.IO.FileAccess.Write]</InArgument>
-                                  <InArgument x:TypeArguments="si:FileShare">[System.IO.FileShare.None]</InArgument>
-                                </InvokeMethod.Parameters>
-                                <InvokeMethod.Result>
-                                  <OutArgument x:TypeArguments="si:FileStream">[claimStream]</OutArgument>
-                                </InvokeMethod.Result>
-                              </InvokeMethod>
-                              <InvokeMethod DisplayName="MAIL - Close Reservation File" MethodName="Dispose">
+                <ui:LogMessage DisplayName="MAIL - Log Plan" sap:VirtualizedContainerService.HintSize="590,173" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[BusinessMail] Plan ready | ToSend=&quot; &amp; dtMailPlan.Rows.Count.ToString() &amp; &quot; | AlreadySubmitted=&quot; &amp; dtMailPlan.ExtendedProperties(&quot;AlreadySubmitted&quot;).ToString() &amp; &quot; | Folder=&quot; &amp; dtMailPlan.ExtendedProperties(&quot;PeriodFolder&quot;).ToString()]"/>
+                <ForEach x:TypeArguments="sd:DataRow" DisplayName="MAIL - Send Each Group" sap:VirtualizedContainerService.HintSize="590,1689" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dtMailPlan.Select()]">
+                  <ActivityAction x:TypeArguments="sd:DataRow">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="MAIL - Send Group Report" sap:VirtualizedContainerService.HintSize="540,1507" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="si:FileStream" Name="claimStream"/>
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <TryCatch DisplayName="MAIL - Handle Group Email" sap:VirtualizedContainerService.HintSize="506,1447" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="MAIL - Group Email Steps" sap:VirtualizedContainerService.HintSize="468,1196" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:LogMessage DisplayName="MAIL - Log Group Start" sap:VirtualizedContainerService.HintSize="434,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;[BusinessMail] Sending | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString() &amp; &quot; | File=&quot; &amp; System.IO.Path.GetFileName(CurrentRow(&quot;AttachmentPath&quot;).ToString())]"/>
+                            <InvokeMethod DisplayName="MAIL - Reserve Group Email" sap:VirtualizedContainerService.HintSize="434,168" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Open" TargetType="si:File">
+                              <InvokeMethod.Result>
+                                <OutArgument x:TypeArguments="si:FileStream">[claimStream]</OutArgument>
+                              </InvokeMethod.Result>
+                              <InArgument x:TypeArguments="x:String">[CurrentRow("StatePath").ToString()]</InArgument>
+                              <InArgument x:TypeArguments="si:FileMode">[System.IO.FileMode.CreateNew]</InArgument>
+                              <InArgument x:TypeArguments="si:FileAccess">[System.IO.FileAccess.Write]</InArgument>
+                              <InArgument x:TypeArguments="si:FileShare">[System.IO.FileShare.None]</InArgument>
+                            </InvokeMethod>
+                            <InvokeMethod DisplayName="MAIL - Close Reservation File" sap:VirtualizedContainerService.HintSize="434,168" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Dispose">
+                              <InvokeMethod.TargetObject>
+                                <InArgument x:TypeArguments="si:FileStream">[claimStream]</InArgument>
+                              </InvokeMethod.TargetObject>
+                            </InvokeMethod>
+                            <ui:SendOutlookMail Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" Account="[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;OutlookAccount&quot;), System.Convert.ToString(in_Config(&quot;OutlookAccount&quot;), System.Globalization.CultureInfo.InvariantCulture).Trim(), String.Empty)]" AttachmentsCollection="[New String() {CurrentRow(&quot;AttachmentPath&quot;).ToString()}]" Body="[CurrentRow(&quot;BodyHtml&quot;).ToString()]" ConnectionMode="LegacyConfiguration" ContinueOnError="False" DisplayName="MAIL - Send Outlook Group Report" sap:VirtualizedContainerService.HintSize="434,184" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="[CurrentRow(&quot;Subject&quot;).ToString()]" TimeoutMS="60000" To="[CurrentRow(&quot;To&quot;).ToString()]" UseISConnection="False">
+                              <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+                                <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+                                  <usau:BackupSlot.BackupValues>
+                                    <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)"/>
+                                  </usau:BackupSlot.BackupValues>
+                                </usau:BackupSlot>
+                              </ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+                              <ui:SendOutlookMail.Files>
+                                <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0"/>
+                              </ui:SendOutlookMail.Files>
+                            </ui:SendOutlookMail>
+                            <ui:WriteTextFile File="{x:Null}" ContinueOnError="False" DisplayName="MAIL - Mark Email Submitted" Encoding="utf-8" FileName="[CurrentRow(&quot;StatePath&quot;).ToString()]" sap:VirtualizedContainerService.HintSize="434,165" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="Submitted"/>
+                            <Assign DisplayName="MAIL - Set Submitted Status" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Object">["Submitted"]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:LogMessage DisplayName="MAIL - Log Group Submitted" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;[BusinessMail] Submitted to Outlook | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString()]"/>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="472,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="s:Exception" Name="exGroup"/>
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="MAIL - Handle Group Error" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign DisplayName="MAIL - Set Group Error Status" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Object">[If(CurrentRow("Status").ToString() = "Submitted", "Submitted", "Review")]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="MAIL - Keep First Group Error" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="s:Exception">[processException]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="s:Exception">[If(processException, New System.InvalidOperationException("Group dispatch failed; review the email state before retrying. Group=" &amp; CurrentRow("GroupName").ToString() &amp; " | Type=" &amp; exGroup.GetBaseException().GetType().FullName))]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:LogMessage DisplayName="MAIL - Log Group Error" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;[BusinessMail] Group dispatch needs review | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString() &amp; &quot; | Type=&quot; &amp; exGroup.GetBaseException().GetType().FullName &amp; &quot; | HResult=&quot; &amp; exGroup.GetBaseException().HResult.ToString()]"/>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                        <TryCatch.Finally>
+                          <If Condition="[claimStream IsNot Nothing]" DisplayName="MAIL - Release Reservation Handle" sap:VirtualizedContainerService.HintSize="434,165" sap2010:WorkflowViewState.IdRef="If_1">
+                            <If.Then>
+                              <InvokeMethod DisplayName="MAIL - Dispose Reservation Handle" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="InvokeMethod_3" MethodName="Dispose">
                                 <InvokeMethod.TargetObject>
                                   <InArgument x:TypeArguments="si:FileStream">[claimStream]</InArgument>
                                 </InvokeMethod.TargetObject>
                               </InvokeMethod>
-                              <ui:SendOutlookMail DisplayName="MAIL - Send Outlook Group Report" To="[CurrentRow(&quot;To&quot;).ToString()]" Subject="[CurrentRow(&quot;Subject&quot;).ToString()]" Body="[CurrentRow(&quot;BodyHtml&quot;).ToString()]" AttachmentsCollection="[New String() {CurrentRow(&quot;AttachmentPath&quot;).ToString()}]" Account="[If(in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;OutlookAccount&quot;), System.Convert.ToString(in_Config(&quot;OutlookAccount&quot;), System.Globalization.CultureInfo.InvariantCulture).Trim(), String.Empty)]" IsBodyHtml="True" IsDraft="False" TimeoutMS="60000" ContinueOnError="False" ConnectionMode="LegacyConfiguration" UseISConnection="False" Importance="Normal" Sensitivity="Normal" Bcc="{x:Null}" Cc="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}">
-                                <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
-                                  <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
-                                    <usau:BackupSlot.BackupValues>
-                                      <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)"/>
-                                    </usau:BackupSlot.BackupValues>
-                                  </usau:BackupSlot>
-                                </ui:SendOutlookMail.ConnectionDetailsBackupSlot>
-                                <ui:SendOutlookMail.Files>
-                                  <scg:List x:TypeArguments="InArgument(x:String)"/>
-                                </ui:SendOutlookMail.Files>
-                              </ui:SendOutlookMail>
-                              <ui:WriteTextFile DisplayName="MAIL - Mark Email Submitted" FileName="[CurrentRow(&quot;StatePath&quot;).ToString()]" Text="Submitted" Encoding="utf-8" ContinueOnError="False" File="{x:Null}"/>
-                              <Assign DisplayName="MAIL - Set Submitted Status">
-                                <Assign.To>
-                                  <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
-                                </Assign.To>
-                                <Assign.Value>
-                                  <InArgument x:TypeArguments="x:Object">["Submitted"]</InArgument>
-                                </Assign.Value>
-                              </Assign>
-                              <ui:LogMessage DisplayName="MAIL - Log Group Submitted" Level="Info" Message="[&quot;[BusinessMail] Submitted to Outlook | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString()]"/>
-                            </Sequence>
-                          </TryCatch.Try>
-                          <TryCatch.Catches>
-                            <Catch x:TypeArguments="s:Exception">
-                              <ActivityAction x:TypeArguments="s:Exception">
-                                <ActivityAction.Argument>
-                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exGroup"/>
-                                </ActivityAction.Argument>
-                                <Sequence DisplayName="MAIL - Handle Group Error">
-                                  <Assign DisplayName="MAIL - Set Group Error Status">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="x:Object">[If(CurrentRow("Status").ToString() = "Submitted", "Submitted", "Review")]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <Assign DisplayName="MAIL - Keep First Group Error">
-                                    <Assign.To>
-                                      <OutArgument x:TypeArguments="s:Exception">[processException]</OutArgument>
-                                    </Assign.To>
-                                    <Assign.Value>
-                                      <InArgument x:TypeArguments="s:Exception">[If(processException, New System.InvalidOperationException("Group dispatch failed; review the email state before retrying. Group=" &amp; CurrentRow("GroupName").ToString() &amp; " | Type=" &amp; exGroup.GetBaseException().GetType().FullName))]</InArgument>
-                                    </Assign.Value>
-                                  </Assign>
-                                  <ui:LogMessage DisplayName="MAIL - Log Group Error" Level="Error" Message="[&quot;[BusinessMail] Group dispatch needs review | Group=&quot; &amp; CurrentRow(&quot;GroupName&quot;).ToString() &amp; &quot; | Type=&quot; &amp; exGroup.GetBaseException().GetType().FullName &amp; &quot; | HResult=&quot; &amp; exGroup.GetBaseException().HResult.ToString()]"/>
-                                </Sequence>
-                              </ActivityAction>
-                            </Catch>
-                          </TryCatch.Catches>
-                          <TryCatch.Finally>
-                            <If DisplayName="MAIL - Release Reservation Handle" Condition="[claimStream IsNot Nothing]">
-                              <If.Then>
-                                <InvokeMethod DisplayName="MAIL - Dispose Reservation Handle" MethodName="Dispose">
-                                  <InvokeMethod.TargetObject>
-                                    <InArgument x:TypeArguments="si:FileStream">[claimStream]</InArgument>
-                                  </InvokeMethod.TargetObject>
-                                </InvokeMethod>
-                              </If.Then>
-                            </If>
-                          </TryCatch.Finally>
-                        </TryCatch>
-                      </Sequence>
-                    </ActivityAction>
-                  </ForEach.Body>
+                            </If.Then>
+                          </If>
+                        </TryCatch.Finally>
+                      </TryCatch>
+                    </Sequence>
+                  </ActivityAction>
                 </ForEach>
-                <ui:LogMessage DisplayName="MAIL - Log Attempt Summary" Level="Info" Message="[&quot;[BusinessMail] Attempts finished | Submitted=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Submitted'&quot;).Length.ToString() &amp; &quot; | Review=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Review'&quot;).Length.ToString()]"/>
+                <ui:LogMessage DisplayName="MAIL - Log Attempt Summary" sap:VirtualizedContainerService.HintSize="590,164" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;[BusinessMail] Attempts finished | Submitted=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Submitted'&quot;).Length.ToString() &amp; &quot; | Review=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Review'&quot;).Length.ToString()]"/>
               </Sequence>
             </TryCatch.Try>
             <TryCatch.Catches>
-              <Catch x:TypeArguments="s:Exception">
+              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="628,22" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
                 <ActivityAction x:TypeArguments="s:Exception">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="s:Exception" Name="exProcess"/>
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="MAIL - Handle Process Error">
-                    <Assign DisplayName="MAIL - Set Process Error">
+                  <Sequence DisplayName="MAIL - Handle Process Error" sap:VirtualizedContainerService.HintSize="416,165" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="MAIL - Set Process Error" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_6">
                       <Assign.To>
                         <OutArgument x:TypeArguments="s:Exception">[processException]</OutArgument>
                       </Assign.To>
@@ -545,47 +282,52 @@ out_MailPlan = plan
                         <InArgument x:TypeArguments="s:Exception">[exProcess.GetBaseException()]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="MAIL - Log Process Error" Level="Error" Message="[&quot;[BusinessMail] Workflow failed | Type=&quot; &amp; processException.GetType().FullName &amp; &quot; | &quot; &amp; processException.Message]"/>
+                    <ui:LogMessage DisplayName="MAIL - Log Process Error" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[&quot;[BusinessMail] Workflow failed | Type=&quot; &amp; processException.GetType().FullName &amp; &quot; | &quot; &amp; processException.Message]"/>
                   </Sequence>
                 </ActivityAction>
               </Catch>
             </TryCatch.Catches>
           </TryCatch>
-        </FlowStep.Action>
-      </FlowStep>
-      <FlowDecision x:Name="Completed" DisplayName="MAIL - Completed Without Errors?" Condition="[processException Is Nothing]" True="{x:Reference Success}" False="{x:Reference Failure}">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <av:Point x:Key="ShapeLocation">420,375</av:Point>
-            <av:Size x:Key="ShapeSize">60,60</av:Size>
-            <av:PointCollection x:Key="TrueConnector">480,405 600,405</av:PointCollection>
-            <av:PointCollection x:Key="FalseConnector">420,405 300,405</av:PointCollection>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </FlowDecision>
-      <FlowStep x:Name="Success">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <av:Point x:Key="ShapeLocation">600,370</av:Point>
-            <av:Size x:Key="ShapeSize">150,70</av:Size>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-        <FlowStep.Action>
-          <ui:LogMessage DisplayName="MAIL - Log Success" Level="Info" Message="[&quot;[BusinessMail] Completed | Frequency=&quot; &amp; in_Frequency &amp; &quot; | Period=&quot; &amp; in_ReportPeriod &amp; &quot; | Submitted=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Submitted'&quot;).Length.ToString() &amp; &quot; | AlreadySubmitted=&quot; &amp; dtMailPlan.ExtendedProperties(&quot;AlreadySubmitted&quot;).ToString()]"/>
-        </FlowStep.Action>
-      </FlowStep>
-      <FlowStep x:Name="Failure">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <av:Point x:Key="ShapeLocation">150,370</av:Point>
-            <av:Size x:Key="ShapeSize">150,70</av:Size>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-        <FlowStep.Action>
-          <Throw DisplayName="MAIL - Throw Distribution Error" Exception="[If(TypeOf processException Is System.IO.InvalidDataException, CType(New UiPath.Core.BusinessRuleException(processException.Message), System.Exception), processException)]"/>
-        </FlowStep.Action>
-      </FlowStep>
-    </Flowchart.Nodes>
+          <FlowStep.Next>
+            <FlowDecision x:Name="__ReferenceID1" Condition="[processException Is Nothing]" DisplayName="MAIL - Completed Without Errors?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <av:Point x:Key="ShapeLocation">420,375</av:Point>
+                  <av:Size x:Key="ShapeSize">60,60</av:Size>
+                  <av:PointCollection x:Key="TrueConnector">480,405 600,405</av:PointCollection>
+                  <av:PointCollection x:Key="FalseConnector">420,405 260,405</av:PointCollection>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <FlowDecision.True>
+                <FlowStep x:Name="__ReferenceID2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <av:Point x:Key="ShapeLocation">600,370</av:Point>
+                      <av:Size x:Key="ShapeSize">110,70</av:Size>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="MAIL - Log Success" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;[BusinessMail] Completed | Frequency=&quot; &amp; in_Frequency &amp; &quot; | Period=&quot; &amp; in_ReportPeriod &amp; &quot; | Submitted=&quot; &amp; dtMailPlan.Select(&quot;Status = 'Submitted'&quot;).Length.ToString() &amp; &quot; | AlreadySubmitted=&quot; &amp; dtMailPlan.ExtendedProperties(&quot;AlreadySubmitted&quot;).ToString()]"/>
+                </FlowStep>
+              </FlowDecision.True>
+              <FlowDecision.False>
+                <FlowStep x:Name="__ReferenceID3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <av:Point x:Key="ShapeLocation">150,370</av:Point>
+                      <av:Size x:Key="ShapeSize">110,70</av:Size>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="MAIL - Throw Distribution Error" Exception="[If(TypeOf processException Is System.IO.InvalidDataException, CType(New UiPath.Core.BusinessRuleException(processException.Message), System.Exception), processException)]" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+                </FlowStep>
+              </FlowDecision.False>
+            </FlowDecision>
+          </FlowStep.Next>
+        </FlowStep>
+      </FlowStep.Next>
+    </FlowStep>
+    <x:Reference>__ReferenceID0</x:Reference>
+    <x:Reference>__ReferenceID1</x:Reference>
+    <x:Reference>__ReferenceID2</x:Reference>
+    <x:Reference>__ReferenceID3</x:Reference>
   </Flowchart>
 </Activity>

@@ -1,0 +1,624 @@
+<Activity xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:si="clr-namespace:System.IO;assembly=mscorlib" mc:Ignorable="sap sap2010" x:Class="AggregateMonthlyReports" this:AggregateMonthlyReports.in_CrmGroupSheetName="[String.Empty]" this:AggregateMonthlyReports.in_ValuesOnly="True">
+  <x:Members>
+    <x:Property Name="in_SourceWorkbookPath" Type="InArgument(x:String)"/>
+    <x:Property Name="in_CrmGroupFilePath" Type="InArgument(x:String)"/>
+    <x:Property Name="in_CrmGroupSheetName" Type="InArgument(x:String)"/>
+    <x:Property Name="in_OutputRootFolder" Type="InArgument(x:String)"/>
+    <x:Property Name="in_ReportPeriod" Type="InArgument(x:String)"/>
+    <x:Property Name="in_ValuesOnly" Type="InArgument(x:Boolean)"/>
+    <x:Property Name="out_Summary" Type="OutArgument(x:String)"/>
+    <x:Property Name="out_UpdatedFiles" Type="OutArgument(s:String[])"/>
+    <x:Property Name="in_ReportName" Type="InArgument(x:String)"/>
+    <x:Property Name="in_PathName" Type="InArgument(x:String)"/>
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Threading</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices.RuntimeInformation</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography.Algorithms</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Office.Interop.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Aggregate Monthly Reports">
+    <Sequence.Variables>
+      <Variable Name="period" x:TypeArguments="s:DateTime"/>
+      <Variable Name="monthFolder" x:TypeArguments="x:String"/>
+      <Variable Name="workFolder" x:TypeArguments="x:String"/>
+      <Variable Name="runId" x:TypeArguments="x:String" Default="[System.Guid.NewGuid().ToString(&quot;N&quot;)]"/>
+      <Variable Name="reportTab" x:TypeArguments="x:String"/>
+      <Variable Name="crmNames" x:TypeArguments="s:String[]"/>
+      <Variable Name="groups" x:TypeArguments="s:String[]"/>
+      <Variable Name="excelInstance" x:TypeArguments="x:Object"/>
+      <Variable Name="sourceBook" x:TypeArguments="x:Object"/>
+      <Variable Name="sourceNames" x:TypeArguments="s:String[]"/>
+      <Variable Name="matched" x:TypeArguments="s:String[]"/>
+      <Variable Name="ready" x:TypeArguments="s:String[]"/>
+      <Variable Name="headerTab" x:TypeArguments="x:String"/>
+      <Variable Name="tabs" x:TypeArguments="scg:Dictionary(x:String, x:String)" Default="[New Dictionary(Of String, String)()]"/>
+      <Variable Name="rowEnds" x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Integer)()]"/>
+      <Variable Name="headers" x:TypeArguments="scg:Dictionary(x:String, x:Int32)" Default="[New Dictionary(Of String, Integer)()]"/>
+      <Variable Name="files" x:TypeArguments="scg:Dictionary(x:String, x:String)" Default="[New Dictionary(Of String, String)()]"/>
+      <Variable Name="staged" x:TypeArguments="scg:Dictionary(x:String, x:String)" Default="[New Dictionary(Of String, String)()]"/>
+      <Variable Name="fingerprints" x:TypeArguments="scg:Dictionary(x:String, x:String)" Default="[New Dictionary(Of String, String)()]"/>
+      <Variable Name="monthLock" x:TypeArguments="si:FileStream"/>
+      <Variable Name="replaced" x:TypeArguments="x:Int32" Default="[0]"/>
+      <Variable Name="repaired" x:TypeArguments="x:Int32" Default="[0]"/>
+    </Sequence.Variables>
+    <Sequence DisplayName="01 - Read CRM groups from column A">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence.Variables>
+        <Variable Name="crmSheets" x:TypeArguments="scg:List(x:String)"/>
+        <Variable Name="crmTable" x:TypeArguments="sd:DataTable"/>
+        <Variable Name="crmSheet" x:TypeArguments="x:String"/>
+      </Sequence.Variables>
+      <ui:ExcelApplicationScope DisplayName="Open CRM workbook (read only)" AutoSave="False" ReadOnly="True" Visible="False" CreateNewFile="False" WorkbookPath="[in_CrmGroupFilePath]">
+        <ui:ExcelApplicationScope.Body>
+          <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+            <ActivityAction.Argument>
+              <DelegateInArgument Name="ExcelWorkbookScope" x:TypeArguments="ui:WorkbookApplication"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Read CRM worksheet">
+              <ui:ExcelGetWorkbookSheets DisplayName="List CRM worksheets" Sheets="[crmSheets]"/>
+              <Assign DisplayName="Use the requested sheet or the first sheet">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[crmSheet]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_CrmGroupSheetName), crmSheets(0), in_CrmGroupSheetName.Trim())]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:ExcelReadRange DisplayName="Read CRM including the header" SheetName="[crmSheet]" Range="A1" AddHeaders="False" DataTable="[crmTable]"/>
+            </Sequence>
+          </ActivityAction>
+        </ui:ExcelApplicationScope.Body>
+      </ui:ExcelApplicationScope>
+      <Assign DisplayName="Skip the header and blank group names">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:String[]">[crmNames]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:String[]">[crmTable.AsEnumerable().Skip(1).Select(Function(r) r(0).ToString().Trim()).Where(Function(n) n.Length &gt; 0).ToArray()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Keep each group once, in CRM order">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:String[]">[groups]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:String[]">[crmNames.Distinct(StringComparer.OrdinalIgnoreCase).ToArray()]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <Sequence DisplayName="02 - Prepare the original monthly paths">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Read report month or date">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:DateTime">[period]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:DateTime">[DateTime.ParseExact(in_ReportPeriod.Trim(), New String() {"yyyy-MM", "yyyy-MM-dd"}, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Monthly destination - yyyy / MMM">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[monthFolder]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_OutputRootFolder, period.ToString("yyyy", System.Globalization.CultureInfo.InvariantCulture), period.ToString("MMM", System.Globalization.CultureInfo.InvariantCulture))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Use the report name as the tab name">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[reportTab]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_ReportName.Trim()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Reuse the original temporary workspace">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[workFolder]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(monthFolder, "_logs")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:CreateDirectory DisplayName="Prepare the original month and working path" Path="[workFolder]"/>
+      <Assign DisplayName="Start with an empty result">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:String[]">[out_UpdatedFiles]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:String[]">[New String() {}]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <TryCatch DisplayName="03 - Prepare and publish the monthly reports">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Monthly export">
+          <ui:RetryScope DisplayName="Wait up to 60 seconds for other reports" NumberOfRetries="30" RetryInterval="00:00:02">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <Assign DisplayName="Acquire the same monthly lock">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="si:FileStream">[monthLock]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="si:FileStream">[New System.IO.FileStream(System.IO.Path.Combine(workFolder, ".monthly-report-aggregation.lock"), System.IO.FileMode.OpenOrCreate, System.IO.FileAccess.ReadWrite, System.IO.FileShare.None)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+          </ui:RetryScope>
+          <Assign DisplayName="Start a private Excel session">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[excelInstance]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[System.Activator.CreateInstance(System.Type.GetTypeFromProgID("Excel.Application", True))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <TryCatch DisplayName="03.1 - Build all workbooks before publishing">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch.Try>
+              <Sequence DisplayName="Prepare reports">
+                <ui:InvokeCode DisplayName="Open source read-only and list tabs" Code="Dim app As Microsoft.Office.Interop.Excel.Application = DirectCast(session, Microsoft.Office.Interop.Excel.Application)&#10;app.DisplayAlerts = False&#10;app.EnableEvents = False&#10;Microsoft.VisualBasic.Interaction.CallByName(session, &quot;AutomationSecurity&quot;, Microsoft.VisualBasic.CallType.Let, 3)&#10;Dim book As Microsoft.Office.Interop.Excel.Workbook = app.Workbooks.Open(inputFile, 0, True, System.Type.Missing, &quot;&quot;, &quot;&quot;, True)&#10;app.Calculation = Microsoft.Office.Interop.Excel.XlCalculation.xlCalculationManual&#10;app.CalculateBeforeSave = False&#10;openedBook = book&#10;names = book.Worksheets.Cast(Of Microsoft.Office.Interop.Excel.Worksheet)().Select(Function(ws) ws.Name).ToArray()">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="x:Object" x:Key="session">[excelInstance]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="inputFile">[in_SourceWorkbookPath]</InArgument>
+                    <OutArgument x:TypeArguments="x:Object" x:Key="openedBook">[sourceBook]</OutArgument>
+                    <OutArgument x:TypeArguments="s:String[]" x:Key="names">[sourceNames]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+                <ui:ForEach DisplayName="03.2 - Match CRM names to source tabs" Values="[groups]" x:TypeArguments="x:String">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument Name="crmGroup" x:TypeArguments="x:String"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Match CRM names to source tabs">
+                        <Sequence.Variables>
+                          <Variable Name="aliasName" x:TypeArguments="x:String"/>
+                        </Sequence.Variables>
+                        <Assign DisplayName="Start with the CRM name">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[aliasName]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[crmGroup]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Switch DisplayName="Apply existing report aliases" Expression="[crmGroup.ToUpperInvariant()]" x:TypeArguments="x:String">
+                          <Sequence DisplayName="Use Large Corp for the matching reports" x:Key="LLC">
+                            <Assign DisplayName="Use the sheet name written by Main">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[aliasName]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[If(reportTab = "Expired Cred Limit" OrElse reportTab = "CIB Book Report", "Large Corp", crmGroup)]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                          <Sequence DisplayName="Use Bank for the matching reports" x:Key="TALHA">
+                            <Assign DisplayName="Use the sheet name written by Main">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[aliasName]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[If(reportTab = "Expired Cred Limit" OrElse reportTab = "Upcoming Expired Limit", "Bank", crmGroup)]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </Switch>
+                        <Assign DisplayName="Prefer the exact tab and avoid duplicate aliases">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[tabs(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[If(sourceNames.Contains(crmGroup, StringComparer.OrdinalIgnoreCase) OrElse groups.Contains(aliasName, StringComparer.OrdinalIgnoreCase), crmGroup, aliasName)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign DisplayName="Skip groups with no source tab">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="s:String[]">[matched]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="s:String[]">[groups.Where(Function(g) sourceNames.Contains(tabs(g), StringComparer.OrdinalIgnoreCase)).ToArray()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:ForEach DisplayName="03.3 - Read headers and last data row" Values="[matched]" x:TypeArguments="x:String">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument Name="crmGroup" x:TypeArguments="x:String"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Read headers and last data row">
+                        <Sequence.Variables>
+                          <Variable Name="lastRow" x:TypeArguments="x:Int32"/>
+                          <Variable Name="labelCount" x:TypeArguments="x:Int32"/>
+                        </Sequence.Variables>
+                        <ui:InvokeCode DisplayName="Read row 2 headers and rows 3 onward" Code="Dim book As Microsoft.Office.Interop.Excel.Workbook = DirectCast(source, Microsoft.Office.Interop.Excel.Workbook)&#10;Dim ws As Microsoft.Office.Interop.Excel.Worksheet = DirectCast(book.Worksheets(tab), Microsoft.Office.Interop.Excel.Worksheet)&#10;Dim area As Microsoft.Office.Interop.Excel.Range = ws.UsedRange&#10;Dim bottom As Integer = Math.Max(2, area.Row + area.Rows.Count - 1)&#10;Dim width As Integer = area.Column + area.Columns.Count - 1&#10;Dim data As Object(,) = DirectCast(ws.Range(&quot;A1&quot;).Resize(bottom, width).Value2, Object(,))&#10;Dim cols As System.Collections.Generic.IEnumerable(Of Integer) = Enumerable.Range(1, width)&#10;labels = cols.Count(Function(j) TypeOf data(2,j) Is String AndAlso Not String.IsNullOrWhiteSpace(CStr(data(2,j))))&#10;Dim rows As System.Collections.Generic.IEnumerable(Of Integer) = Enumerable.Range(3, bottom - 2).Reverse()&#10;Dim lastUsed As System.Func(Of Object(,), Integer) = Function(grid) rows.FirstOrDefault(Function(i) cols.Any(Function(j) Not String.IsNullOrWhiteSpace(Convert.ToString(grid(i,j)))))&#10;last = lastUsed(data)&#10;If last &gt; 2 AndAlso ws.FilterMode Then Throw New System.IO.InvalidDataException(&quot;Active filter on &quot; &amp; tab)&#10;If last &gt; 2 AndAlso Not freeze Then last = Math.Max(last, lastUsed(DirectCast(ws.Range(&quot;A1&quot;).Resize(bottom, width).Formula, Object(,))))">
+                          <ui:InvokeCode.Arguments>
+                            <InArgument x:TypeArguments="x:Object" x:Key="source">[sourceBook]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="tab">[tabs(crmGroup)]</InArgument>
+                            <InArgument x:TypeArguments="x:Boolean" x:Key="freeze">[in_ValuesOnly]</InArgument>
+                            <OutArgument x:TypeArguments="x:Int32" x:Key="last">[lastRow]</OutArgument>
+                            <OutArgument x:TypeArguments="x:Int32" x:Key="labels">[labelCount]</OutArgument>
+                          </ui:InvokeCode.Arguments>
+                        </ui:InvokeCode>
+                        <Assign DisplayName="Remember the last data row">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[rowEnds(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[lastRow]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Remember the number of labels">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[headers(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[labelCount]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign DisplayName="Keep nonempty groups only">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="s:String[]">[ready]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="s:String[]">[matched.Where(Function(g) rowEnds(g) &gt; 2).ToArray()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Use the best row 2 as the backup header">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[headerTab]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[matched.Where(Function(g) headers(g) &gt; 0).OrderByDescending(Function(g) headers(g)).Select(Function(g) tabs(g)).FirstOrDefault()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:ForEach DisplayName="03.4 - Update only the report tab in each group workbook" Values="[ready]" x:TypeArguments="x:String">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument Name="crmGroup" x:TypeArguments="x:String"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Update only the report tab in each group workbook">
+                        <Sequence.Variables>
+                          <Variable Name="fileName" x:TypeArguments="x:String"/>
+                          <Variable Name="stageName" x:TypeArguments="x:String"/>
+                          <Variable Name="fileHash" x:TypeArguments="x:String"/>
+                          <Variable Name="wasReplaced" x:TypeArguments="x:Boolean"/>
+                          <Variable Name="needsHeader" x:TypeArguments="x:Boolean"/>
+                        </Sequence.Variables>
+                        <Assign DisplayName="Keep the original group filename">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[fileName]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[in_PathName &amp; " - " &amp; crmGroup &amp; ".xlsx"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Set final workbook path">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[files(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(monthFolder, fileName)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Choose a unique temporary name">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[stageName]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[".stage-" &amp; runId &amp; "-" &amp; staged.Count.ToString() &amp; ".xlsx"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Set temporary workbook path">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[staged(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(workFolder, stageName)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Does row 2 need a header?">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[needsHeader]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">[headers(crmGroup) = 0]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:RetryScope DisplayName="Wait for the destination if it is busy" NumberOfRetries="30" RetryInterval="00:00:02">
+                          <ui:RetryScope.ActivityBody>
+                            <ActivityAction>
+                              <ui:InvokeCode DisplayName="Take a safe copy of the existing workbook" Code="If System.IO.Path.GetFileName(leaf) &lt;&gt; leaf OrElse inputs.Contains(System.IO.Path.GetFullPath(target), StringComparer.OrdinalIgnoreCase) Then Throw New System.IO.IOException(&quot;Invalid output path: &quot; &amp; target)&#10;version = String.Empty&#10;If System.IO.File.Exists(target) Then&#10;    System.IO.File.Copy(target, temp, True)&#10;    Using file As System.IO.FileStream = System.IO.File.OpenRead(temp), sha As System.Security.Cryptography.SHA256 = System.Security.Cryptography.SHA256.Create()&#10;        version = Convert.ToBase64String(sha.ComputeHash(file))&#10;    End Using&#10;End If">
+                                <ui:InvokeCode.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="leaf">[fileName]</InArgument>
+                                  <InArgument x:TypeArguments="s:String[]" x:Key="inputs">[New String() {System.IO.Path.GetFullPath(in_SourceWorkbookPath), System.IO.Path.GetFullPath(in_CrmGroupFilePath)}]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="target">[files(crmGroup)]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="temp">[staged(crmGroup)]</InArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="version">[fileHash]</OutArgument>
+                                </ui:InvokeCode.Arguments>
+                              </ui:InvokeCode>
+                            </ActivityAction>
+                          </ui:RetryScope.ActivityBody>
+                        </ui:RetryScope>
+                        <Assign DisplayName="Remember the original workbook version">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[fingerprints(crmGroup)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[fileHash]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:InvokeCode DisplayName="Copy data and layout, then save the prepared workbook" Code="Dim book As Microsoft.Office.Interop.Excel.Workbook = DirectCast(source, Microsoft.Office.Interop.Excel.Workbook)&#10;Dim src As Microsoft.Office.Interop.Excel.Worksheet = DirectCast(book.Worksheets(tab), Microsoft.Office.Interop.Excel.Worksheet)&#10;Dim books As Microsoft.Office.Interop.Excel.Workbooks = book.Application.Workbooks&#10;Dim dest As Microsoft.Office.Interop.Excel.Workbook = If(existing, books.Open(temp, 0, False, System.Type.Missing, &quot;&quot;, &quot;&quot;, True), books.Add(-4167))&#10;Try&#10;    If Not existing Then dest.Date1904 = book.Date1904&#10;    If dest.Date1904 &lt;&gt; book.Date1904 OrElse dest.ReadOnly Then Throw New System.IO.IOException(&quot;Check date system or write access: &quot; &amp; tab)&#10;    Dim sheets As Microsoft.Office.Interop.Excel.Sheets = dest.Worksheets&#10;    Dim key As String = report&#10;    Dim ws As Microsoft.Office.Interop.Excel.Worksheet = sheets.Cast(Of Microsoft.Office.Interop.Excel.Worksheet)().FirstOrDefault(Function(s) String.Equals(s.Name, key, StringComparison.OrdinalIgnoreCase))&#10;    replacedTab = existing AndAlso ws IsNot Nothing&#10;    If replacedTab Then&#10;        If ws.ProtectContents OrElse ws.ListObjects.Count &gt; 0 Then Throw New System.IO.InvalidDataException(&quot;Protected or table-backed tab: &quot; &amp; key)&#10;        ws.UsedRange.UnMerge()&#10;        ws.UsedRange.ClearContents()&#10;    Else&#10;        ws = DirectCast(If(existing, sheets.Add(After:=dest.Sheets(dest.Sheets.Count), Count:=1), sheets(1)), Microsoft.Office.Interop.Excel.Worksheet)&#10;        ws.Name = key&#10;    End If&#10;    Dim width As Integer = src.UsedRange.Column + src.UsedRange.Columns.Count - 1&#10;    Dim area As Microsoft.Office.Interop.Excel.Range = src.Range(&quot;A1&quot;).Resize(rowCount, width)&#10;    area.Copy()&#10;    ws.Range(&quot;A1&quot;).PasteSpecial(Microsoft.Office.Interop.Excel.XlPasteType.xlPasteAll)&#10;    If valuesOnly Then ws.Range(&quot;A1&quot;).PasteSpecial(Microsoft.Office.Interop.Excel.XlPasteType.xlPasteValues)&#10;    ws.Range(&quot;A1&quot;).PasteSpecial(Microsoft.Office.Interop.Excel.XlPasteType.xlPasteColumnWidths)&#10;    For i As Integer = 1 To rowCount&#10;        ws.Range(&quot;A&quot; &amp; i).RowHeight = src.Range(&quot;A&quot; &amp; i).RowHeight&#10;        ws.Range(&quot;A&quot; &amp; i).EntireRow.Hidden = src.Range(&quot;A&quot; &amp; i).EntireRow.Hidden&#10;    Next&#10;    For i As Integer = 1 To width&#10;        ws.Range(&quot;A1&quot;).Offset(0,i-1).EntireColumn.Hidden = src.Range(&quot;A1&quot;).Offset(0,i-1).EntireColumn.Hidden&#10;    Next&#10;    If repair Then&#10;        If String.IsNullOrEmpty(headerName) Then Throw New System.IO.InvalidDataException(&quot;Missing row 2 headers: &quot; &amp; tab)&#10;        Dim template As Microsoft.Office.Interop.Excel.Worksheet = DirectCast(book.Worksheets(headerName), Microsoft.Office.Interop.Excel.Worksheet)&#10;        template.Range(&quot;A2&quot;).Resize(1, template.UsedRange.Column + template.UsedRange.Columns.Count - 1).Copy()&#10;        ws.Range(&quot;A2&quot;).PasteSpecial(Microsoft.Office.Interop.Excel.XlPasteType.xlPasteAll)&#10;        If valuesOnly Then ws.Range(&quot;A2&quot;).PasteSpecial(Microsoft.Office.Interop.Excel.XlPasteType.xlPasteValues)&#10;    End If&#10;    If existing Then dest.Save() Else dest.SaveAs(temp, 51)&#10;Finally&#10;    dest.Close(False)&#10;End Try">
+                          <ui:InvokeCode.Arguments>
+                            <InArgument x:TypeArguments="x:Object" x:Key="source">[sourceBook]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="tab">[tabs(crmGroup)]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="temp">[staged(crmGroup)]</InArgument>
+                            <InArgument x:TypeArguments="x:Boolean" x:Key="existing">[fileHash.Length &gt; 0]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="report">[reportTab]</InArgument>
+                            <InArgument x:TypeArguments="x:Int32" x:Key="rowCount">[rowEnds(crmGroup)]</InArgument>
+                            <InArgument x:TypeArguments="x:Boolean" x:Key="valuesOnly">[in_ValuesOnly]</InArgument>
+                            <InArgument x:TypeArguments="x:Boolean" x:Key="repair">[needsHeader]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="headerName">[headerTab]</InArgument>
+                            <OutArgument x:TypeArguments="x:Boolean" x:Key="replacedTab">[wasReplaced]</OutArgument>
+                          </ui:InvokeCode.Arguments>
+                        </ui:InvokeCode>
+                        <Assign DisplayName="Count updated tabs">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[replaced]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[replaced + If(wasReplaced, 1, 0)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Count restored headers">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[repaired]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[repaired + If(needsHeader, 1, 0)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Close Excel">
+                <ui:InvokeCode DisplayName="Close the private Excel instance" Code="DirectCast(session, Microsoft.Office.Interop.Excel.Application).Quit()&#10;System.Runtime.InteropServices.Marshal.FinalReleaseComObject(session)">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="x:Object" x:Key="session">[excelInstance]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+              </Sequence>
+            </TryCatch.Finally>
+          </TryCatch>
+          <ui:ForEach DisplayName="04 - Publish each prepared file in its original location" Values="[ready]" x:TypeArguments="x:String">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument Name="crmGroup" x:TypeArguments="x:String"/>
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Publish each prepared file in its original location">
+                  <ui:InvokeCode DisplayName="Publish only if the original file is unchanged" Code="If (New System.IO.FileInfo(temp)).Length = 0 Then Throw New System.IO.IOException(&quot;Empty workbook: &quot; &amp; target)&#10;If version = &quot;&quot; Then&#10;    System.IO.File.Move(temp, target)&#10;Else&#10;    Using stream As New System.IO.FileStream(target, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.Read Or System.IO.FileShare.Delete)&#10;        Using sha As System.Security.Cryptography.SHA256 = System.Security.Cryptography.SHA256.Create()&#10;            If Convert.ToBase64String(sha.ComputeHash(stream)) &lt;&gt; version Then Throw New System.IO.IOException(&quot;Workbook changed: &quot; &amp; target)&#10;        End Using&#10;        System.IO.File.Replace(temp, target, temp &amp; &quot;.bak&quot;, False)&#10;    End Using&#10;End If">
+                    <ui:InvokeCode.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="target">[files(crmGroup)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="temp">[staged(crmGroup)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="version">[fingerprints(crmGroup)]</InArgument>
+                    </ui:InvokeCode.Arguments>
+                  </ui:InvokeCode>
+                  <Assign DisplayName="Include the published path in the result">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="s:String[]">[out_UpdatedFiles]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="s:String[]">[out_UpdatedFiles.Concat(New String() {files(crmGroup)}).ToArray()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Release lock and temporary files">
+          <TryCatch DisplayName="Release lock even when recovery fails">
+            <TryCatch.Try>
+              <Sequence DisplayName="Recover missing workbooks">
+                <ui:InvokeCode DisplayName="Restore missing originals" Code="For Each g As String In pending.Keys&#10;    If System.IO.File.Exists(pending(g) &amp; &quot;.bak&quot;) AndAlso Not System.IO.File.Exists(targets(g)) Then System.IO.File.Move(pending(g) &amp; &quot;.bak&quot;, targets(g))&#10;Next">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="pending">[staged]</InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="targets">[files]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+                <ui:ForEach DisplayName="Remove backups after successful updates" Values="[staged.Keys.Where(Function(g) out_UpdatedFiles.Contains(files(g)) AndAlso System.IO.File.Exists(staged(g) &amp; &quot;.bak&quot;)).ToArray()]" x:TypeArguments="x:String">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument Name="doneGroup" x:TypeArguments="x:String"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Remove backups after successful updates">
+                        <ui:Delete DisplayName="Remove the confirmed backup" Path="[staged(doneGroup) &amp; &quot;.bak&quot;]" ContinueOnError="True"/>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <ui:ForEach DisplayName="Remove unused temporary files" Values="[staged.Values.Where(Function(pathItem) System.IO.File.Exists(pathItem)).ToArray()]" x:TypeArguments="x:String">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument Name="unusedPath" x:TypeArguments="x:String"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Remove unused temporary files">
+                        <ui:Delete DisplayName="Remove an unused copy" Path="[unusedPath]" ContinueOnError="True"/>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Unlock monthly reports">
+                <ui:InvokeCode DisplayName="Release monthly lock" Code="If gate IsNot Nothing Then gate.Dispose()">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="si:FileStream" x:Key="gate">[monthLock]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+              </Sequence>
+            </TryCatch.Finally>
+          </TryCatch>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <Sequence DisplayName="05 - Return the summary without writing logs">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence.Variables>
+        <Variable Name="skipped" x:TypeArguments="s:String[]"/>
+      </Sequence.Variables>
+      <Assign DisplayName="List skipped groups for the caller">
+        <Assign.To>
+          <OutArgument x:TypeArguments="s:String[]">[skipped]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="s:String[]">[groups.Except(ready).Select(Function(g) g &amp; If(matched.Contains(g), " (empty)", " (missing)")).ToArray()]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Build the original result fields">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_Summary]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">["RunId=" &amp; runId &amp; " | Period=" &amp; period.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture) &amp; " | InputPeriod=" &amp; in_ReportPeriod.Trim() &amp; " | ReportName=" &amp; reportTab &amp; " | UpdatedFiles=" &amp; ready.Length.ToString() &amp; " | AddedSheets=" &amp; (ready.Length - replaced).ToString() &amp; " | ReplacedSheets=" &amp; replaced.ToString() &amp; " | SkippedMissing=" &amp; (groups.Length - matched.Length).ToString() &amp; " | SkippedEmpty=" &amp; (matched.Length - ready.Length).ToString() &amp; " | RepairedHeaders=" &amp; repaired.ToString() &amp; " | DuplicateNamesIgnored=" &amp; (crmNames.Length - groups.Length).ToString() &amp; If(skipped.Length = 0, "", " | Skipped=" &amp; String.Join(", ", skipped))]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+  </Sequence>
+</Activity>

@@ -682,6 +682,9 @@
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
+            <Sequence.Variables>
+              <Variable Name="skipped" x:TypeArguments="s:String[]"/>
+            </Sequence.Variables>
             <Assign DisplayName="Stage - Prepare results">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[currentStage]</OutArgument>
@@ -690,9 +693,6 @@
                 <InArgument x:TypeArguments="x:String">["Prepare results"]</InArgument>
               </Assign.Value>
             </Assign>
-            <Sequence.Variables>
-              <Variable Name="skipped" x:TypeArguments="s:String[]"/>
-            </Sequence.Variables>
             <Assign DisplayName="List skipped groups for the caller">
               <Assign.To>
                 <OutArgument x:TypeArguments="s:String[]">[skipped]</OutArgument>
